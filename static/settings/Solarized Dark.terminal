@@ -147,7 +147,7 @@
 	AAAAGQAAAAAAAAAAAAAAAAAAANo=
 	</data>
 	<key>BackgroundAlphaInactive</key>
-	<real>1</real>
+	<real>0.20276372832369943</real>
 	<key>BackgroundBlur</key>
 	<real>0.5</real>
 	<key>BackgroundBlurInactive</key>
@@ -163,6 +163,8 @@
 	</data>
 	<key>BackgroundSettingsForInactiveWindows</key>
 	<true/>
+	<key>Bell</key>
+	<false/>
 	<key>BlinkText</key>
 	<true/>
 	<key>CursorBlink</key>
@@ -194,7 +196,7 @@
 	<key>FontWidthSpacing</key>
 	<integer>1</integer>
 	<key>ProfileCurrentVersion</key>
-	<real>2.0699999999999998</real>
+	<real>2.0899999999999999</real>
 	<key>SelectionColor</key>
 	<data>
 	YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9iamVjdHMS
@@ -230,13 +232,11 @@
 	<false/>
 	<key>UseBrightBold</key>
 	<false/>
-	<key>columnCount</key>
-	<integer>118</integer>
 	<key>name</key>
 	<string>Solarized Dark</string>
-	<key>rowCount</key>
-	<integer>30</integer>
 	<key>type</key>
 	<string>Window Settings</string>
+	<key>useOptionAsMetaKey</key>
+	<true/>
 </dict>
 </plist>
