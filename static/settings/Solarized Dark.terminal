@@ -147,7 +147,7 @@
 	AAAAGQAAAAAAAAAAAAAAAAAAANo=
 	</data>
 	<key>BackgroundAlphaInactive</key>
-	<real>0.20276372832369943</real>
+	<real>0.5</real>
 	<key>BackgroundBlur</key>
 	<real>0.5</real>
 	<key>BackgroundBlurInactive</key>
