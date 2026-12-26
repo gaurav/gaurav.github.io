@@ -43,6 +43,7 @@ role:flmnh-postdoctoral-associate a schema:EmployeeRole ;
     schema:description """I worked full-time as the lead software developer on the Phyloreferencing project. Our goal is to build an ontology of definitions for groups of related biological organisms, as well as the software and ontological infrastructure needed to create, edit, organize and test these definitions. We are building a demonstration website that will allow users to resolve these definitions on any evolutionary hypothesis. I built these tools using JavaScript in Node.js, Vue CLI, Java and Python.
 
 I also worked part-time on the Phyloreferencing project while completing my PhD (2016 to 2017) and for a short time while at RENCI under a subcontract (2019 to 2020).""" ;
+    ggv:output <https://doi.org/10.3897/BDJ.7.e33303> ;
     ggv:cvPriority 1 .
 
 role:cu-boulder-teaching-assistant a schema:EmployeeRole ;
