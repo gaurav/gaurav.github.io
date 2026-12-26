@@ -1,0 +1,81 @@
+---
+// One role in the CV, with its projects and what they produced.
+//
+// data-priority="N" marks something shown only when the CV's detail level is
+// at least N; data-short-only marks the one-line summary that the fuller
+// description replaces. data-topics lists topic slugs for the topic filter.
+import Line from './Line.astro';
+import { formatRange, organizationChain, roleTopics } from '../lib/model';
+import type { Project, Role, Topic, Work } from '../lib/model';
+import { cite } from '../lib/text';
+
+interface Props {
+  role: Role;
+}
+const { role } = Astro.props;
+
+const slugs = (topics: Topic[]) => topics.map((topic) => topic.slug).join(' ');
+const firstParagraph = (text: string) => text.split(/\n\s*\n/)[0];
+const paragraphs = (text: string | undefined) => (text ? text.split(/\n\s*\n/) : []);
+// A project carried out under several roles is shown under each, but its
+// outputs are listed only under the first, so nothing is printed twice.
+const outputsHere = (project: Project): Work[] => (project.roles[0] === role ? project.outputs : []);
+---
+
+<article class="role" id={role.slug} data-priority={role.priority} data-topics={slugs(roleTopics(role))}>
+  <h3>
+    <a href={role.path}>{role.title}</a>,{' '}
+    {
+      organizationChain(role.organization).map((org, index) => (
+        <>
+          {index > 0 && ', '}
+          <a href={org.path}>{org.name}</a>
+        </>
+      ))
+    }
+  </h3>
+  <p class="meta">
+    {(role.start || role.end) && <span class="dates">{formatRange(role.start, role.end)}</span>}
+    {(role.start || role.end) && role.place && ' · '}
+    {role.place && <span class="place">{role.place.name}</span>}
+  </p>
+
+  <p class="summary" data-short-only>{role.summary}</p>
+  <div class="description" data-priority="2">
+    {paragraphs(role.description ?? role.summary).map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  {
+    role.projects.length > 0 && (
+      <ul class="projects">
+        {role.projects.map((project) => (
+          <li data-priority={project.priority} data-topics={slugs(project.topics)}>
+            <a href={project.path}>{project.name}</a> ({formatRange(project.start, project.end, true)})
+            <span data-priority="2">: {project.summary ?? firstParagraph(project.description)}</span>
+            {outputsHere(project).length > 0 && (
+              <ul class="outputs">
+                {outputsHere(project).map((work) => (
+                  <li data-priority={work.priority} data-topics={slugs(work.topics)}>
+                    <Line line={cite(work)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    role.outputs.length > 0 && (
+      <ul class="outputs">
+        {role.outputs.map((work) => (
+          <li data-priority={work.priority} data-topics={slugs(work.topics)}>
+            <Line line={cite(work)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</article>

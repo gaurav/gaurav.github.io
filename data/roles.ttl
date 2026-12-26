@@ -1,0 +1,169 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# Roles follow schema.org's Role pattern: person.ttl says
+#   :me schema:worksFor role:x .
+# and the role repeats the property to name the organization:
+#   role:x schema:worksFor org:y .
+# schema:worksFor marks a job, schema:alumniOf a degree and schema:memberOf
+# other experience; the CV sorts roles into its sections by that property.
+#
+# schema:disambiguatingDescription is the one-sentence summary used in the
+# short CV; schema:description is the full text. A role with no schema:endDate
+# is current.
+
+# --- Work ---
+
+role:renci-semantic-web-technologist a schema:EmployeeRole ;
+    schema:roleName "Semantic Web technologist" ;
+    schema:worksFor org:renci ;
+    schema:location place:chapel-hill ;
+    schema:startDate "2019-10-21"^^xsd:date ;
+    schema:disambiguatingDescription "I build databases and tools that map between the identifiers that different biomedical resources use for the same concepts, to make scientific data findable, accessible, interoperable and reusable (FAIR)." ;
+    schema:description """At the Renaissance Computing Institute (RENCI) at the University of North Carolina (UNC), I work on several projects to facilitate the re-use of biomedical data by other scientists, with a particular focus on using Semantic Web technologies to make scientific data findable, accessible, interoperable, and reusable (FAIR). A key challenge with using the Semantic Web in scientific applications is that many biomedical resources use different identifiers for similar or identically defined concepts. This is a problem I have a lot of experience with, as I first started working on this challenge during my PhD on biological taxonomy, as the same biological taxa may be assigned different identifiers in different taxonomic databases, or multiple biological taxa may be referred to by the same name.
+
+To tackle this challenge, I help build databases that document how identifiers in one resource relate to identifiers in other resources. In addition, I work on tools that make it easier for anybody to use these mappings and their associated resources. The tools I work on use standards such as RDF and JSON-LD to store and transmit semantically rich data, use ontologies written in OWL to reason over data, and use descriptions in SHACL and ShEx to validate data and document data models. Where existing tools are unavailable or inadequate, I write software tools to fill this need. My current projects cover almost every type of biological concept, from biological taxa to genes and proteins to biochemical pathways to diseases and phenotypes to small molecules and drugs. I work primarily in Python and Scala to build these tools.""" ;
+    ggv:output <https://doi.org/10.1093/gigascience/giaf152> ;
+    ggv:cvPriority 1 .
+
+role:flmnh-postdoctoral-associate a schema:EmployeeRole ;
+    schema:roleName "Postdoctoral associate" ;
+    schema:worksFor org:flmnh ;
+    schema:location place:gainesville ;
+    schema:startDate "2018-01-02"^^xsd:date ;
+    schema:endDate "2019-10-11"^^xsd:date ;
+    schema:disambiguatingDescription "Lead software developer on the Phyloreferencing project, building an ontology of definitions for groups of related organisms and the tools to create, edit and test them." ;
+    schema:description """I worked full-time as the lead software developer on the Phyloreferencing project. Our goal is to build an ontology of definitions for groups of related biological organisms, as well as the software and ontological infrastructure needed to create, edit, organize and test these definitions. We are building a demonstration website that will allow users to resolve these definitions on any evolutionary hypothesis. I built these tools using JavaScript in Node.js, Vue CLI, Java and Python.
+
+I also worked part-time on the Phyloreferencing project while completing my PhD (2016 to 2017) and for a short time while at RENCI under a subcontract (2019 to 2020).""" ;
+    ggv:output <https://doi.org/10.3897/BDJ.7.e33303> ;
+    ggv:cvPriority 1 .
+
+role:cu-boulder-teaching-assistant a schema:EmployeeRole ;
+    schema:roleName "Graduate teaching assistant" ;
+    schema:worksFor org:cu-ebio ;
+    schema:location place:boulder ;
+    schema:startDate "2015-01"^^xsd:gYearMonth ;
+    schema:endDate "2016-05"^^xsd:gYearMonth ;
+    schema:disambiguatingDescription "I taught three Evolutionary Biology and General Biology labs to classes of up to eighteen undergraduates." ;
+    schema:description """While a graduate student, I taught three Evolutionary Biology and General Biology labs, in which I led classes of up to eighteen undergraduate students through hands-on exercises to build their understanding of biology and evolution. CU Boulder asks students to evaluate their instructors on a scale from 1 (worst) to 6 (best); my reviews increased from 4.8-5.5 in my first semester to 5.3-5.6 in my last semester.""" ;
+    ggv:cvPriority 1 .
+
+role:cu-museum-research-assistant a schema:EmployeeRole ;
+    schema:roleName "Graduate research assistant" ;
+    schema:worksFor org:cu-museum ;
+    schema:location place:boulder ;
+    schema:startDate "2011-08"^^xsd:gYearMonth ;
+    schema:endDate "2015-12"^^xsd:gYearMonth ;
+    schema:disambiguatingDescription "I built tools for managing vernacular names and searching and validating taxonomic names for the Map of Life and VertNet projects." ;
+    schema:description """During the first four years of my PhD, I worked on the Map of Life and VertNet projects, where I developed a web application for synthesizing and managing vernacular names extracted from multiple sources, a web API for efficiently searching a large database of taxonomic names, and a Python tool to identify errors in species names (now deprecated).""" ;
+    ggv:cvPriority 1 .
+
+role:dbpedia-student-developer a schema:EmployeeRole ;
+    schema:roleName "Student developer" ;
+    schema:worksFor org:dbpedia ;
+    schema:location place:boulder ;
+    schema:startDate "2014-05"^^xsd:gYearMonth ;
+    schema:endDate "2014-08"^^xsd:gYearMonth ;
+    schema:disambiguatingDescription "Funded by Google Summer of Code, I extended DBpedia's fact extraction software to extract RDF from the Wikimedia Commons." ;
+    schema:description """Funded by Google Summer of Code, I extended DBpedia's fact extraction software to support extracting facts in RDF from the Wikimedia Commons, an online repository that then contained around 25 million media files across a number of formats and licenses.""" ;
+    ggv:cvPriority 1 .
+
+role:nescent-graduate-fellow a schema:EmployeeRole ;
+    schema:roleName "Graduate fellow" ;
+    schema:worksFor org:nescent ;
+    schema:location place:durham ;
+    schema:startDate "2013-01"^^xsd:gYearMonth ;
+    schema:endDate "2013-05"^^xsd:gYearMonth ;
+    schema:disambiguatingDescription "A one-semester fellowship to work exclusively on my PhD with a mentor at NESCent." ;
+    schema:description """This fellowship allowed me to work exclusively on my PhD for one semester with a mentor at the National Evolutionary Synthesis Center (NESCent) in Durham, North Carolina. My mentor at NESCent, Hilmar Lapp, would later hire me to work on the Phyloreferencing project.""" ;
+    ggv:output <https://www.nescent.org/science/awards_summary.php-id=374.html> ;
+    ggv:cvPriority 2 .
+
+role:cu-boulder-art-of-life-assistant a schema:EmployeeRole ;
+    schema:roleName "Graduate student assistant" ;
+    schema:worksFor org:cu-boulder ;
+    schema:location place:boulder ;
+    schema:startDate "2012-06"^^xsd:gYearMonth ;
+    schema:endDate "2012-08"^^xsd:gYearMonth ;
+    schema:disambiguatingDescription "I helped develop and test a data schema for illustrations, photographs and maps extracted from biodiversity journals for the Art of Life project." ;
+    schema:description """I worked on the Art of Life project funded by the Missouri Botanical Garden, where I helped develop and test a data schema to store structured information on illustrations, photographs and maps extracted from biodiversity journals.""" ;
+    ggv:cvPriority 2 .
+
+role:paper-terminal-software-architect a schema:EmployeeRole ;
+    schema:roleName "Software architect" ;
+    schema:worksFor org:paper-terminal ;
+    schema:location place:singapore ;
+    schema:startDate "2007-11-01"^^xsd:date ;
+    schema:endDate "2011-02-28"^^xsd:date ;
+    schema:disambiguatingDescription "Primary software developer, taking web applications including OCR Terminal, the company's flagship product, from prototype to deployment." ;
+    schema:description """I was the primary software developer, responsible for developing new web applications from prototypes to final deployment, including OCR Terminal, my company's flagship product. I also managed our computer systems both on-site and on the Amazon EC2 cloud platform across multiple operating systems.""" ;
+    ggv:output <https://www.abbyy.com/customer-stories/abbyy-recognition-server-proves-to-be-credible-infrastructure-for-online-services-ocr-terminal/> ;
+    ggv:cvPriority 1 .
+
+role:nus-lab-officer a schema:EmployeeRole ;
+    schema:roleName "Lab officer" ;
+    schema:worksFor org:nus-evolab ;
+    schema:location place:singapore ;
+    schema:startDate "2006-08-22"^^xsd:date ;
+    schema:endDate "2007-06-22"^^xsd:date ;
+    schema:disambiguatingDescription "I managed the lab's computing infrastructure and finished several scientific software tools." ;
+    schema:description """I helped manage computer-related infrastructure, from sending computers for servicing to installing scientific software on both local hardware and remote computing clusters. I also finished work on several scientific tools, which are listed under my Bachelor of Science.""" ;
+    ggv:output <https://web.archive.org/web/20080521174221/http://evolution.science.nus.edu.sg/people/gaurav/> ;
+    ggv:cvPriority 1 .
+
+# --- Education ---
+
+role:cu-boulder-phd a schema:OrganizationRole ;
+    schema:roleName "Doctor of Philosophy in Ecology and Evolutionary Biology" ;
+    schema:alumniOf org:cu-ebio ;
+    schema:location place:boulder ;
+    schema:startDate "2011-08-22"^^xsd:date ;
+    schema:endDate "2017-12-20"^^xsd:date ;
+    schema:disambiguatingDescription "My dissertation, supervised by Prof. Robert Guralnick, quantified how often scientific names and their meanings changed within two series of North American taxonomic checklists." ;
+    schema:description """My dissertation in Ecology and Evolutionary Biology was supervised by Prof. Robert Guralnick. I quantified the rates at which scientific names and their meanings changed within two North American taxonomic checklist series, each made up of dozens of checklists containing hundreds of taxonomic changes. I built a software tool in Java that I used to identify and annotate these changes, facilitating their use as biodiversity data.
+
+I went into graduate school with two goals: (1) to become a scientific software developer, and (2) to spend a period of time doing a focussed study on the informatics of taxonomic names. Taxonomic names are one of the oldest information management schemes in science, and have had to change dramatically over the last 285 years as biologists' understanding of species and evolution has changed. I wondered what we could learn about this old-yet-new information management system.""" ;
+    ggv:output <https://doi.org/10.1186/1471-2105-14-158> ;
+    ggv:cvPriority 1 .
+
+role:nus-bsc a schema:OrganizationRole ;
+    schema:roleName "Bachelor of Science with Merit in Life Sciences" ;
+    schema:alumniOf org:nus-dbs ;
+    schema:location place:singapore ;
+    schema:startDate "2002-07"^^xsd:gYearMonth ;
+    schema:endDate "2006-06-30"^^xsd:date ;
+    schema:disambiguatingDescription "I majored in Life Sciences with minors in Computational Science and Economics, and wrote software to measure how well DNA barcoding identifies species." ;
+    schema:description """I majored in Life Sciences with minors in Computational Science and Economics. I began working with the Evolutionary Biology lab in my first year as an undergraduate, and was hired as a lab officer in my first year after graduating. Several methods of identifying specimens using DNA sequencing of a small number of genes ("DNA barcoding") had been proposed, and I developed software tools in Java that allowed my lab to measure their effectiveness on real-world data downloaded from the NCBI GenBank database. I also wrote a software tool to make it easier for scientists to assemble multi-gene, multi-species datasets of genetic data.""" ;
+    ggv:output
+        <https://doi.org/10.1163/ej.9789004148970.I-459.55> ,
+        <https://doi.org/10.1016/j.ympev.2011.11.034> ;
+    ggv:cvPriority 1 .
+
+# --- Other experience ---
+
+role:carpentries-instructor a schema:OrganizationRole ;
+    schema:roleName "Certified instructor" ;
+    schema:memberOf org:carpentries ;
+    schema:startDate "2018"^^xsd:gYear ;
+    schema:disambiguatingDescription "I have taught Python programming at three Software Carpentry workshops, each to 15-20 students." ;
+    schema:description """I love teaching and am very interested in using pedagogically sound techniques to improve learning for my students, particularly through the active learning method. I took classes in pedagogy in graduate school and attended teacher training workshops on campus. Since 2018, I have been a certified instructor with The Carpentries, a global community teaching foundational computational and data science skills to researchers in academia, industry and government. I've taught three Software Carpentry workshops so far; at each, I taught Python programming skills to 15-20 students.""" ;
+    ggv:cvPriority 1 .
+
+role:wikipedia-editor a schema:OrganizationRole ;
+    schema:roleName "Editor" ;
+    schema:memberOf org:wikipedia ;
+    schema:disambiguatingDescription "I have edited Wikipedia for over twenty years and am an active member of the North Carolina Wikipedians User Group." ;
+    schema:description """I have been an editor on Wikipedia for over twenty years. I am an active member of the North Carolina Wikipedians User Group, and have organized local events at the University of Florida and at the University of Colorado.""" ;
+    ggv:output
+        <https://en.wikipedia.org/wiki/User:Gaurav> ,
+        <https://meta.wikimedia.org/wiki/North_Carolina_Wikipedians> ;
+    ggv:cvPriority 1 .

@@ -1,0 +1,247 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# A project is linked to the role or roles it was carried out under with
+# ggv:role, and to what it produced with ggv:output. A project with no
+# schema:endDate is still running. A project's topics are those of its outputs,
+# plus any it names itself with schema:knowsAbout.
+
+project:translator a schema:Project ;
+    schema:name "NCATS Biomedical Data Translator" ;
+    schema:alternateName "Translator" ;
+    schema:disambiguatingDescription "I am in charge of Node Normalization and Name Resolution, the Translator components that reconcile the identifiers and names that different knowledge sources use for the same biomedical concepts." ;
+    schema:description """The Translator project is an ambitious project to build a tool capable of answering complex biomedical questions by querying multiple biomedical search engines ("Autonomous Relay Agents") developed for this purpose, each of which can itself query a large number of knowledge sources. These results are synthesized into a single list of potential solutions with citations to appropriate publications and presented to the user. However, different Translator components -- particularly the knowledge sources -- could use different identifiers to refer to the same biomedical concepts.
+
+In order to create a single set of normalized concept identifiers, RENCI previously developed a Node Normalization tool, a massive database of biomedical identifier cliques that are believed to refer to the same concept, with a single preferred identifier for each clique. We also developed a Name Resolution tool, which allows this database of cliques to be searched for by names and synonyms, which is useful for both recognizing biomedical concepts mentioned in text and for enabling autocomplete functionality on Translator websites.
+
+Since 2022, I have been in charge of both of these components, as well as a developer on one of the knowledge sources (Causal Activity Models Knowledge Provider, or CAM-KP) that provides information on biomedical pathways to the Translator search engines. I work on triaging issues reported by scientists working on Translator and fixing bugs to ensure that these components are as accurate as possible, developing new features such as improved search queries and adding descriptions from ontologies, and improving how these components are built and deployed on both our in-house Kubernetes cluster as well as the production cluster hosted on the NCATS servers.""" ;
+    schema:startDate "2022"^^xsd:gYear ;
+    schema:knowsAbout topic:kubernetes ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:output
+        <https://doi.org/10.1111/cts.70284> ,
+        <https://github.com/TranslatorSRI/Babel> ,
+        <https://github.com/TranslatorSRI/NodeNormalization> ,
+        <https://github.com/TranslatorSRI/NameResolution> ,
+        <https://github.com/TranslatorSRI/babel-validation> ,
+        <https://github.com/ExposuresProvider/cam-pipeline> ,
+        <https://github.com/ExposuresProvider/cam-kp-api> ;
+    ggv:cvPriority 1 .
+
+project:heal-data-stewards a schema:Project ;
+    schema:name "NIH HEAL Data Stewards" ;
+    schema:disambiguatingDescription "I build HEAL Semantic Search, a search engine for data from studies funded by the NIH HEAL Initiative." ;
+    schema:description """The National Institutes of Health Helping to End Addiction Long-term Initiative ("NIH HEAL Initiative") is an aggressive, trans-agency effort to speed scientific solutions to stem the national opioid and pain public health crises. The HEAL Data Stewards are the component of HEAL responsible for ensuring that all the scientific data collected from HEAL-funded studies are as Findable, Accessible, Interoperable and Reusable (FAIR) as possible. Apart from assisting with data standardization efforts, most of my work on HEAL focused on building HEAL Semantic Search, based upon a semantic search engine previously developed at RENCI called Dug. I work on identifying and designing features needed to meet HEAL's scientific needs, developing data ingest and annotation tools for a variety of scientific data, and work on incorporating new types of resources into HEAL Semantic Search, such as information from the HEAL Common Data Elements (CDE) Repository.""" ;
+    schema:startDate "2021"^^xsd:gYear ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:output <https://heal.renci.org/> ;
+    ggv:cvPriority 1 .
+
+project:fhircat a schema:Project ;
+    schema:name "FHIRCat" ;
+    schema:alternateName "FHIR Catalog" ;
+    schema:description """The FHIR Catalog (FHIRCat) project aims to simplify the use of the RDF representation of the Fast Health Interoperability Resources (FHIR) specification so that FHIR data can be aggregated and analyzed using triple stores. This involves discussions with FHIR developers to come up with the best ways of representing FHIR in RDF, testing these approaches on actual patient data, and building software tools for filling in any gaps in these approaches.""" ;
+    schema:startDate "2021"^^xsd:gYear ;
+    schema:knowsAbout topic:fhir, topic:rdf ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:cvPriority 2 .
+
+project:robokop a schema:Project ;
+    schema:name "Reasoning Over Biomedical Objects linked in Knowledge Oriented Pathways (ROBOKOP)" ;
+    schema:alternateName "ROBOKOP" ;
+    schema:description """I improved Omnicorp, an existing tool for extracting useful information from PubMed's database of publication abstracts. My contribution was in adding publication metadata, such as authorship, publication information and DOIs, in RDF for use by downstream graph databases, as well as generally improving testing and deployment options. It was also an opportunity for me to improve my skills with running long-running tasks on computer clusters.""" ;
+    schema:startDate "2019"^^xsd:gYear ;
+    schema:endDate "2020"^^xsd:gYear ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:output
+        <https://doi.org/10.1093/bioinformatics/btaa718> ,
+        <https://github.com/NCATS-Gamma/omnicorp> ;
+    ggv:cvPriority 2 .
+
+project:ccdh a schema:Project ;
+    schema:name "Center for Cancer Data Harmonization (CCDH)" ;
+    schema:description """I was a member of the Tools and Data Quality group at CCDH, where I worked with other programmers and scientists to build model description, data validation and transformation tools for a variety of biomedical data related to cancer. Among the types of data that CCDH hoped to harmonize were genomic, proteomic, image and patient data, requiring flexible tools that can understand a variety of information types.""" ;
+    schema:url <https://ccdh.cancer.gov/> ;
+    schema:startDate "2019"^^xsd:gYear ;
+    schema:endDate "2022"^^xsd:gYear ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:output
+        <https://github.com/cancerDHC/csv2caDSR> ,
+        <https://github.com/cancerDHC/umls-rrf-scala> ;
+    ggv:cvPriority 2 .
+
+project:renci-small-projects a schema:Project ;
+    schema:name "Small projects at RENCI" ;
+    schema:description """While working as a Semantic Web technologist at RENCI, I developed a number of ad-hoc software tools to meet various needs from other RENCI teams.""" ;
+    schema:startDate "2019-10-21"^^xsd:date ;
+    schema:endDate "2020"^^xsd:gYear ;
+    ggv:role role:renci-semantic-web-technologist ;
+    ggv:output
+        <http://shacli.org/> ;
+    ggv:cvPriority 3 .
+
+project:phyloreferencing a schema:Project ;
+    schema:name "The Phyloreferencing Project" ;
+    schema:description """The Phyloreferencing project aims to digitize definitions of clades (groups of related taxa that are a key concept in evolutionary biology) as semantically rich OWL ontologies, which are both human-readable and computer-interpretable.""" ;
+    schema:url <https://www.phyloref.org/> ;
+    schema:startDate "2016"^^xsd:gYear ;
+    schema:endDate "2020"^^xsd:gYear ;
+    ggv:role role:flmnh-postdoctoral-associate , role:cu-boulder-phd , role:renci-semantic-web-technologist ;
+    ggv:output
+        <https://doi.org/10.7717/peerj.12618> ,
+        <https://doi.org/10.21105/joss.03374> ,
+        <https://doi.org/10.3897/biss.4.59088> ,
+        <https://doi.org/10.6084/m9.figshare.7904999.v1> ,
+        <https://doi.org/10.3897/biss.2.25776> ,
+        pub:tdwg-2016-computable-clades ,
+        pub:evolution-2016-semantic-clade ,
+        <https://github.com/phyloref> ,
+        <https://github.com/phyloref/phyx.js> ,
+        <https://github.com/phyloref/jphyloref> ,
+        <https://github.com/phyloref/klados> ,
+        <https://github.com/phyloref/open-tree-resolver> ,
+        <https://github.com/phyloref/phyloref-ontology> ,
+        <https://github.com/phyloref/clade-ontology> ;
+    ggv:cvPriority 1 .
+
+project:ebio-3080 a schema:Project ;
+    schema:name "Evolutionary Biology (EBIO 3080)" ;
+    schema:description """I led three lab sections of twenty students each, teaching evolutionary biology through R-based statistics and modeling labs, measurements and phylogenetics.""" ;
+    schema:startDate "2015-01"^^xsd:gYearMonth ;
+    schema:endDate "2015-05"^^xsd:gYearMonth ;
+    ggv:role role:cu-boulder-teaching-assistant ;
+    ggv:cvPriority 3 .
+
+project:ebio-1230 a schema:Project ;
+    schema:name "General Biology Labs 1 (EBIO 1230)" ;
+    schema:description """I led three lab sections of eighteen students each, teaching the philosophical underpinings of science through hands-on experiments in cellular and molecular biology.""" ;
+    schema:startDate "2015-08"^^xsd:gYearMonth ;
+    schema:endDate "2015-12"^^xsd:gYearMonth ;
+    ggv:role role:cu-boulder-teaching-assistant ;
+    ggv:cvPriority 3 .
+
+project:ebio-1240 a schema:Project ;
+    schema:name "General Biology Labs 2 (EBIO 1240)" ;
+    schema:description """I led three lab sections of eighteen students each, taking my students on a tour of the tree of life while reinforcing concepts in evolutionary biology, ecology, anatomy and physiology.""" ;
+    schema:startDate "2016-01"^^xsd:gYearMonth ;
+    schema:endDate "2016-05"^^xsd:gYearMonth ;
+    ggv:role role:cu-boulder-teaching-assistant ;
+    ggv:cvPriority 3 .
+
+project:phd-dissertation a schema:Project ;
+    schema:name "PhD dissertation" ;
+    schema:description """In my PhD dissertation, I developed methods for quantifying the rate of change with taxonomic checklists, and the effect such changes can have on the interpretation of biodiversity data.""" ;
+    schema:startDate "2011-08-22"^^xsd:date ;
+    schema:endDate "2017-12-20"^^xsd:date ;
+    ggv:role role:cu-boulder-phd ;
+    ggv:output
+        <https://doi.org/10.1371/journal.pone.0195736> ,
+        <https://doi.org/10.17605/OSF.IO/N2KH5> ,
+        <https://doi.org/10.3897/zookeys.420.7089> ,
+        pub:meaning-of-names-2014 ,
+        pub:aou-2014-recircumscription ,
+        pub:aou-2013-lumping-and-splitting ,
+        <https://github.com/gaurav/scinames> ;
+    ggv:cvPriority 1 .
+
+project:phd-small-projects a schema:Project ;
+    schema:name "Small projects during my PhD" ;
+    schema:description "Some small software projects I worked on during my PhD." ;
+    schema:startDate "2011"^^xsd:gYear ;
+    schema:endDate "2017"^^xsd:gYear ;
+    ggv:role role:cu-boulder-phd ;
+    ggv:output
+        <https://github.com/gaurav/biburi> ;
+    ggv:cvPriority 3 .
+
+project:map-of-life a schema:Project ;
+    schema:name "Map of Life" ;
+    schema:description """An NSF-funded project to synthesize different kinds of biodiversity data — from occurrences to rangemaps — into a single, easy-to-use tool. I worked on the Map of Life project, usually during summer holidays, under the supervision of my PhD advisor, Rob Guralnick.""" ;
+    schema:startDate "2011"^^xsd:gYear ;
+    schema:endDate "2015"^^xsd:gYear ;
+    ggv:role role:cu-museum-research-assistant ;
+    ggv:output
+        <https://github.com/MapofLife/vernacular-names> ,
+        <https://github.com/gaurav/taxrefine> ,
+        <https://blog.vertnet.org/post/56169017224/taxonomic-validation-vaidya> ,
+        pub:tdwg-2011-map-of-life ;
+    ggv:cvPriority 2 .
+
+project:dbpedia-commons a schema:Project ;
+    schema:name "DBpedia Commons at Google Summer of Code" ;
+    schema:description """For a Google Summer of Code project in summer 2014, I worked on extending the DBpedia Extraction Framework to be able to extract information from the Wikimedia Commons database dumps and make them available as RDF.""" ;
+    schema:startDate "2014-05-19"^^xsd:date ;
+    schema:endDate "2014-08-22"^^xsd:date ;
+    ggv:role role:dbpedia-student-developer ;
+    ggv:output
+        <https://doi.org/10.1007/978-3-319-25010-6_17> ,
+        pub:wikiconference-usa-2015-commons-metadata ,
+        <https://github.com/dbpedia/extraction-framework> ,
+        <https://www.google-melange.com/archive/gsoc/2014/orgs/dbpediaspotlight/projects/gaurav.html> ,
+        <https://commons.wikimedia.org/wiki/User:Gaurav/DBpedia> ;
+    ggv:cvPriority 1 .
+
+project:art-of-life a schema:Project ;
+    schema:name "Art of Life" ;
+    schema:description """A project organized by the Biodiversity Heritage Library (BHL) to identify and annotate hundreds of thousands of illustrations from the documents in this digital library.""" ;
+    schema:url <https://about.biodiversitylibrary.org/projects/past-projects/art-of-life/> ;
+    schema:startDate "2012-05"^^xsd:gYearMonth ;
+    schema:endDate "2015-04"^^xsd:gYearMonth ;
+    ggv:role role:cu-boulder-art-of-life-assistant , role:cu-museum-research-assistant ;
+    ggv:output
+        pub:vra-2015-art-of-life ,
+        <https://docs.google.com/document/d/1jjHMjWWnsErTLtms5MVuBg2wE6wtOuGmA0-UVSk5_Ts/edit> ;
+    ggv:cvPriority 2 .
+
+project:henderson-field-notebooks a schema:Project ;
+    schema:name "The Junius Henderson Field Notebook Project" ;
+    schema:description """This project began as an idea that my collaborators (Andrea Thomer and Rob Guralnick) discussed regarding the annotation of historical field notebooks to extract the biodiversity data found in them. I suggested that we use Wikisource, a part of Wikipedia, to crowdsource the annotation process and to develop the software tools needed to carry out such annotations of Wikisource content. We published our findings as a Darwin Core Archive and in the journal ZooKeys in 2012.""" ;
+    schema:startDate "2011-11"^^xsd:gYearMonth ;
+    schema:endDate "2012-07-20"^^xsd:date ;
+    ggv:role role:cu-museum-research-assistant ;
+    ggv:output
+        <https://doi.org/10.3897/zookeys.209.3247> ,
+        pub:mcn-2012-historical-documents ,
+        <https://github.com/gaurav/henderson> ;
+    ggv:cvPriority 2 .
+
+project:ocr-terminal a schema:Project ;
+    schema:name "OCR Terminal" ;
+    schema:description """A start-up that focussed on providing services around optical character recognition (OCR) technology.""" ;
+    schema:startDate "2008"^^xsd:gYear ;
+    schema:endDate "2011"^^xsd:gYear ;
+    ggv:role role:paper-terminal-software-architect ;
+    ggv:output
+        <http://www.ocrterminal.com/> ;
+    ggv:cvPriority 2 .
+
+project:species-identifier a schema:Project ;
+    schema:name "Species Identifier" ;
+    schema:description """This project came about in response to a need for a series of projects by the Evolutionary Biology lab to investigate whether genetic distance methods could be used to correctly identify the species that a genetic sequence had been sequenced from. The tool we built allowed us to compare several different approaches to investigate this approach, and then to replicate these analyses on larger datasets than we had originally envisioned.""" ;
+    schema:startDate "2003"^^xsd:gYear ;
+    schema:endDate "2006"^^xsd:gYear ;
+    ggv:role role:nus-bsc ;
+    ggv:output
+        <http://taxondna.sf.net/> ,
+        <https://doi.org/10.1080/10635150600969864> ;
+    ggv:cvPriority 1 .
+
+project:sequencematrix a schema:Project ;
+    schema:name "SequenceMatrix" ;
+    schema:description """Genetic analysis softwares at this time were designed to compare a single genetic or protein sequence between different taxa to perform comparative analyses. In the Evolutionary Biology lab, we would often perform multi-gene analyses, requiring aligned genetic sequences to be concatenated together. Modifying such datasets after concatenation could be problematic, especially if one of the constituent sequences turned out to be contamination. Sequence Matrix was intended to simplify the process of contatenation such that preserved gene boundaries could be unconcatenated if necessary, and included some tools for detecting and removing contamination from multi-gene, multi-taxon datasets.""" ;
+    schema:startDate "2006-08"^^xsd:gYearMonth ;
+    schema:endDate "2010-11-13"^^xsd:date ;
+    ggv:role role:nus-lab-officer ;
+    ggv:output
+        <https://doi.org/10.1111/j.1096-0031.2010.00329.x> ,
+        pub:hennig-2009-sequencematrix ,
+        <http://gaurav.github.io/taxondna/> ;
+    ggv:cvPriority 1 .

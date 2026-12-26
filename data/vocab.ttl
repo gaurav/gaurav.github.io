@@ -1,0 +1,56 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The few terms this site needs that schema.org does not have. Everything else
+# in data/ uses schema.org.
+
+ggv:cvPriority a rdf:Property ;
+    rdfs:label "CV priority" ;
+    rdfs:comment """How much detail a CV must show before this item appears: 1 = always (the short, printable CV), 2 = the standard CV, 3 = only the full CV. Items without a priority are treated as 2.""" ;
+    rdfs:range xsd:integer .
+
+ggv:role a rdf:Property ;
+    rdfs:label "carried out as part of" ;
+    rdfs:comment "Links a project to the role (job, degree, fellowship) it was carried out under. A project can have several." ;
+    rdfs:domain schema:Project ;
+    rdfs:range schema:Role .
+
+ggv:output a rdf:Property ;
+    rdfs:label "output" ;
+    rdfs:comment "Links a project or a role to something it produced: a publication, a talk, software, a web page." ;
+    rdfs:range schema:CreativeWork .
+
+ggv:linkGroup a rdf:Property ;
+    rdfs:label "link group" ;
+    rdfs:comment "The group a profile page is listed under on the front page." ;
+    rdfs:domain schema:ProfilePage ;
+    rdfs:range ggv:LinkGroup .
+
+ggv:linkOrder a rdf:Property ;
+    rdfs:label "link order" ;
+    rdfs:comment "Position of a link group on the front page, or of a profile page within its group; lowest first." ;
+    rdfs:range xsd:integer .
+
+ggv:LinkGroup a rdfs:Class ;
+    rdfs:label "Link group" ;
+    rdfs:comment "A heading on the front page under which profile pages are listed." .
+
+ggv:research a ggv:LinkGroup ;
+    schema:name "Research and code" ;
+    ggv:linkOrder 1 .
+
+ggv:wikimedia a ggv:LinkGroup ;
+    schema:name "Wikimedia" ;
+    ggv:linkOrder 2 .
+
+ggv:social a ggv:LinkGroup ;
+    schema:name "Social" ;
+    ggv:linkOrder 3 .
+
+ggv:older a ggv:LinkGroup ;
+    schema:name "Older accounts" ;
+    schema:description "Accounts I no longer use much." ;
+    ggv:linkOrder 4 .

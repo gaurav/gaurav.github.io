@@ -1,0 +1,80 @@
+---
+// The CV: roles by type, newest first, each with its projects and outputs.
+// Everything is in the HTML; the detail level only decides what is displayed
+// (and so what is printed).
+import Base from '../layouts/Base.astro';
+import CvControls from '../components/CvControls.vue';
+import CvRole from '../components/CvRole.astro';
+import { person, sortedRoles, sortedTopics, works } from '../lib/model';
+import { entityJsonLd } from '../lib/serialize';
+
+const me = person();
+const sections = [
+  { id: 'work', heading: 'Work experience', roles: sortedRoles('work') },
+  { id: 'education', heading: 'Education', roles: sortedRoles('education') },
+  { id: 'other', heading: 'Other experience', roles: sortedRoles('other') },
+];
+
+// Only topics that something in the CV is tagged with are worth offering.
+const used = new Set([...works().values()].flatMap((work) => work.topics.map((topic) => topic.iri)));
+const topics = sortedTopics()
+  .filter((topic) => used.has(topic.iri))
+  .map(({ slug, name }) => ({ slug, name }));
+---
+
+<Base
+  title="Curriculum vitae"
+  description={`Curriculum vitae of ${me.name}: ${me.summary}`}
+  alternates={[{ type: 'text/markdown', href: '/cv.md', title: 'Markdown' }]}
+  jsonld={await entityJsonLd(me.iri)}
+>
+  <Fragment slot="head">
+    <style is:inline>
+      /* Functional, not decorative: this is what makes the detail levels work. */
+      [data-cv-detail='1'] [data-priority='2'],
+      [data-cv-detail='1'] [data-priority='3'],
+      [data-cv-detail='2'] [data-priority='3'],
+      [data-cv-detail='2'] [data-short-only],
+      [data-cv-detail='3'] [data-short-only] {
+        display: none;
+      }
+    </style>
+    <noscript>
+      <style>
+        /* Without JavaScript there is no way to ask for more detail, so show it all. */
+        [data-cv-detail] [data-priority] {
+          display: revert;
+        }
+        [data-cv-detail] [data-short-only] {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </Fragment>
+
+  <article class="cv" data-cv-detail="1">
+    <header>
+      <h1>{me.name}{me.suffix && `, ${me.suffix}`}</h1>
+      <p class="lead" data-short-only>{me.summary}</p>
+      <p class="lead" data-priority="2">{me.description}</p>
+      <p class="contact">
+        <a href="https://www.ggvaidya.com/">www.ggvaidya.com</a>{' · '}
+        <a href="https://orcid.org/0000-0003-0587-0454">ORCID 0000-0003-0587-0454</a>{' · '}
+        <a href="https://github.com/gaurav">github.com/gaurav</a>
+      </p>
+    </header>
+
+    <CvControls client:load topics={topics} />
+
+    {
+      sections.map((section) => (
+        <section id={section.id}>
+          <h2>{section.heading}</h2>
+          {section.roles.map((role) => (
+            <CvRole role={role} />
+          ))}
+        </section>
+      ))
+    }
+  </article>
+</Base>

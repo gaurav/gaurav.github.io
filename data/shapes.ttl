@@ -1,0 +1,104 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shape: <https://www.ggvaidya.com/shapes#> .
+
+# What the site's pages rely on. `npm run check:data` validates data/*.ttl
+# against these shapes, so a mistake in the data is reported with the node and
+# property at fault, not as a blank space on a page.
+
+shape:Person a sh:NodeShape ;
+    sh:targetClass schema:Person ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+shape:Role a sh:NodeShape ;
+    sh:targetClass schema:EmployeeRole , schema:OrganizationRole ;
+    sh:property [ sh:path schema:roleName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:disambiguatingDescription ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A role needs a one-sentence schema:disambiguatingDescription for the short CV." ] ;
+    sh:property [ sh:path schema:description ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:endDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:location ; sh:maxCount 1 ; sh:class schema:Place ] ;
+    sh:property [ sh:path ggv:output ; sh:node shape:Named ] ;
+    sh:xone (
+        [ sh:property [ sh:path schema:worksFor ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path schema:alumniOf ; sh:minCount 1 ; sh:maxCount 1 ] ]
+        [ sh:property [ sh:path schema:memberOf ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    ) ;
+    sh:property [ sh:path [ sh:alternativePath ( schema:worksFor schema:alumniOf schema:memberOf ) ] ;
+        sh:node shape:Named ;
+        sh:message "A role must point at an organization described in data/organizations.ttl." ] ;
+    sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] .
+
+# A shape of its own so that the failure has a message: sh:or reports only the
+# name of the constraint.
+shape:AttachedRole a sh:NodeShape ;
+    sh:targetClass schema:EmployeeRole , schema:OrganizationRole ;
+    sh:message "The person in data/person.ttl must point at this role with schema:worksFor, schema:alumniOf or schema:memberOf, or it will not appear in the CV." ;
+    sh:or (
+        [ sh:path [ sh:inversePath schema:worksFor ] ; sh:minCount 1 ]
+        [ sh:path [ sh:inversePath schema:alumniOf ] ; sh:minCount 1 ]
+        [ sh:path [ sh:inversePath schema:memberOf ] ; sh:minCount 1 ]
+    ) .
+
+# Jobs are dated; other experience (a membership) need not be.
+shape:DatedRole a sh:NodeShape ;
+    sh:targetClass schema:EmployeeRole ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ] .
+
+shape:Project a sh:NodeShape ;
+    sh:targetClass schema:Project ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:description ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:startDate ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:endDate ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ggv:role ; sh:minCount 1 ; sh:class schema:Role ;
+        sh:message "A project needs at least one ggv:role, pointing at a role in data/roles.ttl." ] ;
+    sh:property [ sh:path ggv:output ; sh:node shape:Named ;
+        sh:message "Every ggv:output must be described (at least a schema:name) in data/works.ttl or data/publications.ttl." ] ;
+    sh:property [ sh:path schema:knowsAbout ; sh:class schema:DefinedTerm ;
+        sh:message "schema:knowsAbout must point at a topic described in data/topics.ttl." ] ;
+    sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] .
+
+shape:Organization a sh:NodeShape ;
+    sh:targetClass schema:Organization , schema:CollegeOrUniversity , schema:Corporation ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:parentOrganization ; sh:maxCount 1 ; sh:node shape:Named ] ;
+    sh:property [ sh:path schema:location ; sh:maxCount 1 ; sh:class schema:Place ] .
+
+shape:Place a sh:NodeShape ;
+    sh:targetClass schema:Place ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+shape:Topic a sh:NodeShape ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+shape:Work a sh:NodeShape ;
+    sh:targetClass schema:ScholarlyArticle , schema:Chapter , schema:Thesis , schema:Poster ,
+        schema:PresentationDigitalDocument , schema:SoftwareSourceCode , schema:BlogPosting ,
+        schema:WebPage , schema:DigitalDocument ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:about ; sh:class schema:DefinedTerm ;
+        sh:message "schema:about must point at a topic described in data/topics.ttl." ] ;
+    sh:property [ sh:path schema:author ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:datePublished ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] .
+
+shape:Publication a sh:NodeShape ;
+    sh:targetClass schema:ScholarlyArticle , schema:Chapter , schema:Thesis , schema:Poster ,
+        schema:PresentationDigitalDocument ;
+    sh:property [ sh:path schema:author ; sh:minCount 1 ] ;
+    sh:property [ sh:path schema:datePublished ; sh:minCount 1 ] .
+
+shape:ProfilePage a sh:NodeShape ;
+    sh:targetClass schema:ProfilePage ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path schema:mainEntity ; sh:minCount 1 ; sh:class schema:Person ] ;
+    sh:property [ sh:path ggv:linkGroup ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ggv:LinkGroup ] ;
+    sh:property [ sh:path ggv:linkOrder ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+shape:Named a sh:NodeShape ;
+    sh:property [ sh:path [ sh:alternativePath ( schema:name schema:roleName ) ] ; sh:minCount 1 ] .
