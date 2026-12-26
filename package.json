@@ -1,0 +1,41 @@
+{
+  "name": "ggvaidya.com",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Gaurav Vaidya's homepage, built from a Turtle knowledge graph",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaurav/gaurav.github.io"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:data": "node scripts/check-data.mjs",
+    "test": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.1.7",
+    "astro": "^7.5.3",
+    "jsonld": "^9.0.0",
+    "n3": "^2.13.12",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/jsonld": "^1.5.15",
+    "@types/n3": "^1.26.6",
+    "@zazuko/env": "^3.0.6",
+    "rdf-validate-shacl": "^0.7.0",
+    "typescript": "^6.0.3"
+  }
+}
