@@ -53,7 +53,7 @@ test('the front page links to my accounts with rel="me"', async ({ page }) => {
     'https://github.com/gaurav',
     'https://orcid.org/0000-0003-0587-0454',
     'https://hachyderm.io/@gaurav',
-    'https://bsky.app/profile/mrvaidya.bsky.social',
+    'https://mrvaidya.bsky.social/',
     'https://www.flickr.com/photos/ggvaidya',
     'https://en.wikipedia.org/wiki/User:Gaurav',
     'https://commons.wikimedia.org/wiki/User:Gaurav',

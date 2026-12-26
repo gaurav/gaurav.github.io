@@ -92,7 +92,7 @@
     ggv:linkGroup ggv:wikimedia ;
     ggv:linkOrder 3 .
 
-<https://bsky.app/profile/mrvaidya.bsky.social> a schema:ProfilePage ;
+<https://mrvaidya.bsky.social> a schema:ProfilePage ;
     schema:mainEntity :me ;
     schema:name "@mrvaidya.bsky.social" ;
     schema:publisher [ schema:name "Bluesky" ] ;
