@@ -1,0 +1,149 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+:me a schema:Person ;
+    schema:name "Gaurav Vaidya" ;
+    schema:givenName "Gaurav" ;
+    schema:familyName "Vaidya" ;
+    schema:honorificSuffix "Ph.D." ;
+    schema:jobTitle "Semantic Web technologist" ;
+    schema:url <https://www.ggvaidya.com/> ;
+    schema:image <https://www.ggvaidya.com/avatar.png> ;
+    schema:disambiguatingDescription "Semantic Web technologist at the Renaissance Computing Institute (RENCI) at the University of North Carolina at Chapel Hill, building tools that make biomedical and biodiversity data findable, accessible, interoperable and reusable." ;
+    schema:description """I have been building scientific software since I was an undergraduate in Singapore, where I discovered first-hand how a well-designed and easy-to-use scientific tool could answer novel and important questions, revealing previously unseen patterns in data. The Semantic Web has taken giant strides towards building thoroughly documented, reproducible scientific analyses using open source tools to analyse findable, accessible, interoperable and reusable data. I want to be at the forefront of designing and building these tools and to train the scientists and scientific programmers who will take the next steps into the data-rich future of science.""" ;
+    schema:sameAs
+        <https://orcid.org/0000-0003-0587-0454> ,
+        <http://www.wikidata.org/entity/Q54698984> ;
+    schema:worksFor
+        role:renci-semantic-web-technologist ,
+        role:flmnh-postdoctoral-associate ,
+        role:cu-boulder-teaching-assistant ,
+        role:cu-museum-research-assistant ,
+        role:dbpedia-student-developer ,
+        role:nescent-graduate-fellow ,
+        role:cu-boulder-art-of-life-assistant ,
+        role:paper-terminal-software-architect ,
+        role:nus-lab-officer ;
+    schema:alumniOf
+        role:cu-boulder-phd ,
+        role:nus-bsc ;
+    schema:memberOf
+        role:carpentries-instructor ,
+        role:wikipedia-editor .
+
+# Profile pages: where I am on other websites. The front page lists them by
+# ggv:linkGroup, then ggv:linkOrder. schema:name is the account name shown as
+# the link text; schema:publisher names the website.
+
+<https://github.com/gaurav> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "gaurav" ;
+    schema:publisher [ schema:name "GitHub" ] ;
+    ggv:linkGroup ggv:research ;
+    ggv:linkOrder 1 .
+
+<https://orcid.org/0000-0003-0587-0454> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "0000-0003-0587-0454" ;
+    schema:publisher [ schema:name "ORCID" ] ;
+    ggv:linkGroup ggv:research ;
+    ggv:linkOrder 2 .
+
+<https://scholar.google.com/citations?user=EGDSsloAAAAJ&hl=en> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "Gaurav Vaidya" ;
+    schema:publisher [ schema:name "Google Scholar" ] ;
+    ggv:linkGroup ggv:research ;
+    ggv:linkOrder 3 .
+
+<https://renci.org/staff/gaurav-vaidya/> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "Gaurav Vaidya" ;
+    schema:publisher [ schema:name "RENCI" ] ;
+    ggv:linkGroup ggv:research ;
+    ggv:linkOrder 4 .
+
+<https://en.wikipedia.org/wiki/User:Gaurav> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "User:Gaurav" ;
+    schema:publisher [ schema:name "Wikipedia" ] ;
+    ggv:linkGroup ggv:wikimedia ;
+    ggv:linkOrder 1 .
+
+<https://commons.wikimedia.org/wiki/User:Gaurav> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "User:Gaurav" ;
+    schema:publisher [ schema:name "Wikimedia Commons" ] ;
+    ggv:linkGroup ggv:wikimedia ;
+    ggv:linkOrder 2 .
+
+<https://www.wikidata.org/wiki/Q54698984> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "Q54698984" ;
+    schema:publisher [ schema:name "Wikidata" ] ;
+    ggv:linkGroup ggv:wikimedia ;
+    ggv:linkOrder 3 .
+
+<https://hachyderm.io/@gaurav> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "@gaurav@hachyderm.io" ;
+    schema:publisher [ schema:name "Hachyderm (Fediverse)" ] ;
+    ggv:linkGroup ggv:social ;
+    ggv:linkOrder 1 .
+
+<https://www.linkedin.com/in/ggvaidya/> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "Gaurav Vaidya" ;
+    schema:publisher [ schema:name "LinkedIn" ] ;
+    ggv:linkGroup ggv:social ;
+    ggv:linkOrder 2 .
+
+<https://www.facebook.com/gaurav.vaidya> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "gaurav.vaidya" ;
+    schema:publisher [ schema:name "Facebook" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 1 .
+
+<http://tumblr.ggvaidya.com/> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "Gaurav" ;
+    schema:publisher [ schema:name "Tumblr" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 2 .
+
+<https://steamcommunity.com/id/mrvaidya> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "mrvaidya" ;
+    schema:publisher [ schema:name "Steam" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 3 .
+
+<https://publons.com/researcher/E-9766-2010/> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "E-9766-2010" ;
+    schema:publisher [ schema:name "Publons" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 4 .
+
+<https://foursquare.com/mrvaidya> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "mrvaidya" ;
+    schema:publisher [ schema:name "Foursquare" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 5 .
+
+<https://twitter.com/mrvaidya> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "@mrvaidya" ;
+    schema:publisher [ schema:name "Twitter" ] ;
+    ggv:linkGroup ggv:older ;
+    ggv:linkOrder 6 .

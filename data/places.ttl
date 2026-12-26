@@ -1,0 +1,32 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# Places I have lived and worked in. A role points here with schema:location.
+
+place:chapel-hill a schema:Place ;
+    schema:name "Chapel Hill, North Carolina, USA" ;
+    schema:address [ a schema:PostalAddress ; schema:addressLocality "Chapel Hill" ; schema:addressRegion "North Carolina" ; schema:addressCountry "US" ] .
+
+place:gainesville a schema:Place ;
+    schema:name "Gainesville, Florida, USA" ;
+    schema:address [ a schema:PostalAddress ; schema:addressLocality "Gainesville" ; schema:addressRegion "Florida" ; schema:addressCountry "US" ] .
+
+place:boulder a schema:Place ;
+    schema:name "Boulder, Colorado, USA" ;
+    schema:address [ a schema:PostalAddress ; schema:addressLocality "Boulder" ; schema:addressRegion "Colorado" ; schema:addressCountry "US" ] .
+
+place:durham a schema:Place ;
+    schema:name "Durham, North Carolina, USA" ;
+    schema:address [ a schema:PostalAddress ; schema:addressLocality "Durham" ; schema:addressRegion "North Carolina" ; schema:addressCountry "US" ] .
+
+place:singapore a schema:Place ;
+    schema:name "Singapore" ;
+    schema:address [ a schema:PostalAddress ; schema:addressCountry "SG" ] .

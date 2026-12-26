@@ -1,0 +1,97 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+org:renci a schema:Organization ;
+    schema:name "Renaissance Computing Institute" ;
+    schema:alternateName "RENCI" ;
+    schema:url <https://renci.org/> ;
+    schema:parentOrganization org:unc ;
+    schema:location place:chapel-hill ;
+    schema:sameAs <http://www.wikidata.org/entity/Q7312413> , <https://ror.org/01s91ey96> .
+
+org:unc a schema:CollegeOrUniversity ;
+    schema:name "University of North Carolina at Chapel Hill" ;
+    schema:alternateName "UNC" ;
+    schema:url <https://www.unc.edu/> ;
+    schema:location place:chapel-hill .
+
+org:flmnh a schema:Organization ;
+    schema:name "Florida Museum of Natural History" ;
+    schema:url <https://www.floridamuseum.ufl.edu/> ;
+    schema:parentOrganization org:uf ;
+    schema:location place:gainesville ;
+    schema:sameAs <http://www.wikidata.org/entity/Q3074272> , <https://ror.org/02pjdv450> .
+
+org:uf a schema:CollegeOrUniversity ;
+    schema:name "University of Florida" ;
+    schema:url <https://www.ufl.edu/> ;
+    schema:location place:gainesville .
+
+org:cu-boulder a schema:CollegeOrUniversity ;
+    schema:name "University of Colorado Boulder" ;
+    schema:alternateName "CU Boulder" ;
+    schema:url <https://www.colorado.edu/> ;
+    schema:location place:boulder ;
+    schema:sameAs <http://www.wikidata.org/entity/Q736674> , <https://ror.org/02ttsq026> .
+
+org:cu-ebio a schema:Organization ;
+    schema:name "Department of Ecology and Evolutionary Biology" ;
+    schema:alternateName "EBIO" ;
+    schema:url <https://www.colorado.edu/ebio/> ;
+    schema:parentOrganization org:cu-boulder ;
+    schema:location place:boulder .
+
+org:cu-museum a schema:Organization ;
+    schema:name "University of Colorado Museum of Natural History" ;
+    schema:url <https://www.colorado.edu/cumuseum/> ;
+    schema:parentOrganization org:cu-boulder ;
+    schema:location place:boulder .
+
+org:dbpedia a schema:Organization ;
+    schema:name "DBpedia" ;
+    schema:url <https://www.dbpedia.org/> .
+
+org:nescent a schema:Organization ;
+    schema:name "National Evolutionary Synthesis Center" ;
+    schema:alternateName "NESCent" ;
+    schema:url <https://www.nescent.org/> ;
+    schema:location place:durham .
+
+org:paper-terminal a schema:Corporation ;
+    schema:name "Paper Terminal Pte Ltd" ;
+    schema:location place:singapore .
+
+org:nus a schema:CollegeOrUniversity ;
+    schema:name "National University of Singapore" ;
+    schema:alternateName "NUS" ;
+    schema:url <https://nus.edu.sg/> ;
+    schema:location place:singapore ;
+    schema:sameAs <http://www.wikidata.org/entity/Q738236> , <https://ror.org/01tgyzw49> .
+
+org:nus-dbs a schema:Organization ;
+    schema:name "Department of Biological Sciences" ;
+    schema:url <https://www.dbs.nus.edu.sg/> ;
+    schema:parentOrganization org:nus ;
+    schema:location place:singapore .
+
+org:nus-evolab a schema:Organization ;
+    schema:name "Evolutionary Biology Laboratory" ;
+    schema:parentOrganization org:nus-dbs ;
+    schema:location place:singapore .
+
+org:carpentries a schema:Organization ;
+    schema:name "The Carpentries" ;
+    schema:url <https://carpentries.org/> ;
+    schema:description "A global community teaching foundational computational and data science skills to researchers in academia, industry and government." .
+
+org:wikipedia a schema:Organization ;
+    schema:name "Wikipedia" ;
+    schema:url <https://en.wikipedia.org/> .

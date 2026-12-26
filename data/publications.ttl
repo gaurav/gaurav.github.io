@@ -1,0 +1,758 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# Publications, talks and posters. Works with a DOI are identified by it; talks
+# without one get an IRI on the publications page (pub:...).
+#
+# `node scripts/doi-to-turtle.mjs <doi>` prints a first draft of an entry from
+# the publisher's metadata. Authors are an RDF list because their order
+# matters. An author is an ORCID IRI where the publisher gave one (those people
+# are described at the end of this file) and a blank node otherwise.
+# ggv:cvPriority follows the detail levels of the LaTeX CV this was built from.
+
+# --- Publications ---
+
+<https://doi.org/10.1111/cts.70284> a schema:ScholarlyArticle ;
+    schema:name "Announcing the Biomedical Data Translator: Initial Public Release" ;
+    schema:author (
+        <https://orcid.org/0000-0002-6704-9306>
+        <https://orcid.org/0000-0001-8060-5955>
+        <https://orcid.org/0000-0003-0067-194X>
+        <https://orcid.org/0000-0002-9491-7674>
+        <https://orcid.org/0000-0002-1048-5019>
+        <https://orcid.org/0000-0003-4730-5293>
+        <https://orcid.org/0000-0002-6823-9275>
+        <https://orcid.org/0000-0003-3499-6902>
+        <https://orcid.org/0000-0001-8732-0928>
+        <https://orcid.org/0000-0003-4727-9435>
+        <https://orcid.org/0000-0002-1035-3294>
+        <https://orcid.org/0000-0001-6103-7606>
+        <https://orcid.org/0000-0001-5510-6409>
+        <https://orcid.org/0000-0002-3545-4665>
+        <https://orcid.org/0000-0003-2637-0918>
+        <https://orcid.org/0000-0001-5608-5224>
+        <https://orcid.org/0000-0003-0100-5826>
+        <https://orcid.org/0009-0007-5582-6597>
+        <https://orcid.org/0000-0002-0640-954X>
+        <https://orcid.org/0009-0003-0689-245X>
+        <https://orcid.org/0000-0003-4491-8107>
+        <https://orcid.org/0009-0003-9477-1809>
+        <https://orcid.org/0000-0002-8719-7760>
+        <https://orcid.org/0000-0002-6601-2165>
+        <https://orcid.org/0000-0002-0851-1150>
+        <https://orcid.org/0009-0001-4360-0458>
+        <https://orcid.org/0000-0001-8836-1246>
+        <https://orcid.org/0000-0002-2168-5403>
+        <https://orcid.org/0000-0002-2170-2250>
+        <https://orcid.org/0000-0003-4524-0107>
+        <https://orcid.org/0009-0002-4870-3613>
+        <https://orcid.org/0000-0002-3490-9306>
+        <https://orcid.org/0000-0002-9859-4104>
+        <https://orcid.org/0000-0002-4679-805X>
+        :me
+        <https://orcid.org/0000-0001-7048-8812>
+        <https://orcid.org/0000-0002-1481-2304>
+        <https://orcid.org/0000-0001-8020-916X>
+        <https://orcid.org/0000-0002-2629-6124>
+        <https://orcid.org/0000-0003-2975-882X>
+        <https://orcid.org/0000-0002-2463-6711>
+        [ a schema:Person ; schema:name "The Biomedical Data Translator Consortium" ]
+    ) ;
+    schema:datePublished "2025-07"^^xsd:gYearMonth ;
+    schema:isPartOf [ schema:name "Clinical and Translational Science" ] ;
+    schema:volumeNumber "18" ;
+    schema:issueNumber "7" ;
+    schema:identifier "10.1111/cts.70284" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.7717/peerj.12618> a schema:ScholarlyArticle ;
+    schema:name "A new phylogenetic data standard for computable clade definitions: the Phyloreference Exchange Format (Phyx)" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Nico Cellinese" ; schema:givenName "Nico" ; schema:familyName "Cellinese" ]
+        [ a schema:Person ; schema:name "Hilmar Lapp" ; schema:givenName "Hilmar" ; schema:familyName "Lapp" ]
+    ) ;
+    schema:datePublished "2022-02-15"^^xsd:date ;
+    schema:isPartOf [ schema:name "PeerJ" ] ;
+    schema:volumeNumber "10" ;
+    schema:pagination "e12618" ;
+    schema:identifier "10.7717/peerj.12618" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.21105/joss.03374> a schema:ScholarlyArticle ;
+    schema:name "JPhyloRef: a tool for testing and resolving phyloreferences" ;
+    schema:author (
+        :me
+        <https://orcid.org/0000-0002-7157-9414>
+        <https://orcid.org/0000-0001-9107-0714>
+    ) ;
+    schema:datePublished "2021-08-14"^^xsd:date ;
+    schema:isPartOf [ schema:name "Journal of Open Source Software" ] ;
+    schema:volumeNumber "6" ;
+    schema:issueNumber "64" ;
+    schema:pagination "3374" ;
+    schema:identifier "10.21105/joss.03374" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.1093/bioinformatics/btaa718> a schema:ScholarlyArticle ;
+    schema:name "COVID-KOP: integrating emerging COVID-19 data with the ROBOKOP database" ;
+    schema:author (
+        <https://orcid.org/0000-0002-1780-9872>
+        [ a schema:Person ; schema:name "Tesia Bobrowski" ; schema:givenName "Tesia" ; schema:familyName "Bobrowski" ]
+        [ a schema:Person ; schema:name "Michael Li" ; schema:givenName "Michael" ; schema:familyName "Li" ]
+        [ a schema:Person ; schema:name "Yaphet Kebede" ; schema:givenName "Yaphet" ; schema:familyName "Kebede" ]
+        [ a schema:Person ; schema:name "Patrick Wang" ; schema:givenName "Patrick" ; schema:familyName "Wang" ]
+        [ a schema:Person ; schema:name "Phillips Owen" ; schema:givenName "Phillips" ; schema:familyName "Owen" ]
+        :me
+        [ a schema:Person ; schema:name "Eugene Muratov" ; schema:givenName "Eugene" ; schema:familyName "Muratov" ]
+        [ a schema:Person ; schema:name "Rada Chirkova" ; schema:givenName "Rada" ; schema:familyName "Chirkova" ]
+        [ a schema:Person ; schema:name "Chris Bizon" ; schema:givenName "Chris" ; schema:familyName "Bizon" ]
+        <https://orcid.org/0000-0003-3802-8896>
+    ) ;
+    schema:datePublished "2020-11-11"^^xsd:date ;
+    schema:isPartOf [ schema:name "Bioinformatics" ] ;
+    schema:volumeNumber "37" ;
+    schema:issueNumber "4" ;
+    schema:pagination "586-587" ;
+    schema:identifier "10.1093/bioinformatics/btaa718" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.3897/biss.4.59088> a schema:ScholarlyArticle ;
+    schema:name "Enabling Machines to Integrate Biodiversity Data with Evolutionary Knowledge" ;
+    schema:author (
+        :me
+        <https://orcid.org/0000-0001-9107-0714>
+        [ a schema:Person ; schema:name "Nico Cellinese" ; schema:givenName "Nico" ; schema:familyName "Cellinese" ]
+    ) ;
+    schema:datePublished "2020-10-02"^^xsd:date ;
+    schema:isPartOf [ schema:name "Biodiversity Information Science and Standards" ] ;
+    schema:volumeNumber "4" ;
+    schema:recordedAt [ a schema:Event ; schema:name "TDWG 2020" ; schema:location "online" ; schema:startDate "2020-10-22"^^xsd:date ] ;
+    schema:identifier "10.3897/biss.4.59088" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.3897/BDJ.7.e33303> a schema:ScholarlyArticle ;
+    schema:name "Developing a vocabulary and ontology for modeling insect natural history data: example data, use cases, and competency questions" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Brian Stucky" ; schema:givenName "Brian" ; schema:familyName "Stucky" ]
+        <https://orcid.org/0000-0002-8688-6599>
+        [ a schema:Person ; schema:name "Narayani Barve" ; schema:givenName "Narayani" ; schema:familyName "Barve" ]
+        <https://orcid.org/0000-0002-4852-2567>
+        [ a schema:Person ; schema:name "Laura Brenskelle" ; schema:givenName "Laura" ; schema:familyName "Brenskelle" ]
+        [ a schema:Person ; schema:name "Matthew Brush" ; schema:givenName "Matthew" ; schema:familyName "Brush" ]
+        [ a schema:Person ; schema:name "Gregory Dahlem" ; schema:givenName "Gregory" ; schema:familyName "Dahlem" ]
+        [ a schema:Person ; schema:name "James Gilbert" ; schema:givenName "James" ; schema:familyName "Gilbert" ]
+        <https://orcid.org/0000-0002-3724-4610>
+        [ a schema:Person ; schema:name "Oliver Keller" ; schema:givenName "Oliver" ; schema:familyName "Keller" ]
+        [ a schema:Person ; schema:name "Andrea Lucky" ; schema:givenName "Andrea" ; schema:familyName "Lucky" ]
+        [ a schema:Person ; schema:name "Peter Mayhew" ; schema:givenName "Peter" ; schema:familyName "Mayhew" ]
+        <https://orcid.org/0000-0002-2339-655X>
+        <https://orcid.org/0000-0001-5354-6048>
+        [ a schema:Person ; schema:name "Elijah Talamas" ; schema:givenName "Elijah" ; schema:familyName "Talamas" ]
+        :me
+        <https://orcid.org/0000-0001-8815-0078>
+        <https://orcid.org/0000-0002-5640-5491>
+        <https://orcid.org/0000-0003-4389-4270>
+        [ a schema:Person ; schema:name "Rob Guralnick" ; schema:givenName "Rob" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2019-03-13"^^xsd:date ;
+    schema:isPartOf [ schema:name "Biodiversity Data Journal" ] ;
+    schema:volumeNumber "7" ;
+    schema:identifier "10.3897/BDJ.7.e33303" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.6084/m9.figshare.7904999.v1> a schema:Poster ;
+    schema:name "Building an ontology of logic definitions for groups of biological organisms to enable data integration" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Hilmar Lapp" ; schema:givenName "Hilmar" ; schema:familyName "Lapp" ]
+        [ a schema:Person ; schema:name "Nico Cellinese" ; schema:givenName "Nico" ; schema:familyName "Cellinese" ]
+    ) ;
+    schema:datePublished "2019-03-12"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "US2TS 2019" ; schema:location "Durham, North Carolina, USA" ] ;
+    schema:identifier "10.6084/m9.figshare.7904999.v1" ;
+    ggv:cvPriority 3 .
+
+<https://doi.org/10.3897/biss.2.25776> a schema:ScholarlyArticle ;
+    schema:name "All the Clades in the World: Building a Semantically-Rich and Testable Ontology of Phylogenetic Clade Definitions" ;
+    schema:author (
+        :me
+        <https://orcid.org/0000-0003-4389-4270>
+        <https://orcid.org/0000-0001-9107-0714>
+        [ a schema:Person ; schema:name "Nico Cellinese" ; schema:givenName "Nico" ; schema:familyName "Cellinese" ]
+    ) ;
+    schema:datePublished "2018-05-21"^^xsd:date ;
+    schema:isPartOf [ schema:name "Biodiversity Information Science and Standards" ] ;
+    schema:volumeNumber "2" ;
+    schema:pagination "e25776" ;
+    schema:recordedAt [ a schema:Event ; schema:name "SPNHC+TDWG 2018" ; schema:location "Dunedin, New Zealand" ; schema:startDate "2018-08-29"^^xsd:date ] ;
+    schema:identifier "10.3897/biss.2.25776" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.1371/journal.pone.0195736> a schema:ScholarlyArticle ;
+    schema:name "The tempo and mode of the taxonomic correction process: How taxonomists have corrected and recorrected North American bird species over the last 127 years" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Denis Lepage" ; schema:givenName "Denis" ; schema:familyName "Lepage" ]
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2018-04-19"^^xsd:date ;
+    schema:isPartOf [ schema:name "PLOS ONE" ] ;
+    schema:volumeNumber "13" ;
+    schema:issueNumber "4" ;
+    schema:pagination "e0195736" ;
+    schema:identifier "10.1371/journal.pone.0195736" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.17605/OSF.IO/N2KH5> a schema:Thesis ;
+    schema:name "Taxonomic Checklists as Biodiversity Data: How Series of Checklists can Provide Information on Synonymy, Circumscription Change and Taxonomic Discovery" ;
+    schema:author (
+        :me
+    ) ;
+    schema:datePublished "2017"^^xsd:gYear ;
+    schema:inSupportOf "Ph.D. dissertation" ;
+    schema:publisher org:cu-boulder ;
+    schema:identifier "10.17605/OSF.IO/N2KH5" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.1007/978-3-319-25010-6_17> a schema:Chapter ;
+    schema:name "DBpedia Commons: Structured Multimedia Metadata from the Wikimedia Commons" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Dimitris Kontokostas" ; schema:givenName "Dimitris" ; schema:familyName "Kontokostas" ]
+        [ a schema:Person ; schema:name "Magnus Knuth" ; schema:givenName "Magnus" ; schema:familyName "Knuth" ]
+        [ a schema:Person ; schema:name "Jens Lehmann" ; schema:givenName "Jens" ; schema:familyName "Lehmann" ]
+        [ a schema:Person ; schema:name "Sebastian Hellmann" ; schema:givenName "Sebastian" ; schema:familyName "Hellmann" ]
+    ) ;
+    schema:datePublished "2015"^^xsd:gYear ;
+    schema:isPartOf [ schema:name "The Semantic Web - ISWC 2015, Lecture Notes in Computer Science" ] ;
+    schema:volumeNumber "9367" ;
+    schema:pagination "281-289" ;
+    schema:identifier "10.1007/978-3-319-25010-6_17" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.3897/zookeys.420.7089> a schema:ScholarlyArticle ;
+    schema:name "Avibase – a database system for managing and organizing taxonomic concepts" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Denis Lepage" ; schema:givenName "Denis" ; schema:familyName "Lepage" ]
+        :me
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2014-06-25"^^xsd:date ;
+    schema:isPartOf [ schema:name "ZooKeys" ] ;
+    schema:volumeNumber "420" ;
+    schema:pagination "117-135" ;
+    schema:identifier "10.3897/zookeys.420.7089" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.1186/1471-2105-14-158> a schema:ScholarlyArticle ;
+    schema:name "Phylotastic! Making tree-of-life knowledge accessible, reusable and convenient" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Arlin Stoltzfus" ; schema:givenName "Arlin" ; schema:familyName "Stoltzfus" ]
+        [ a schema:Person ; schema:name "Hilmar Lapp" ; schema:givenName "Hilmar" ; schema:familyName "Lapp" ]
+        [ a schema:Person ; schema:name "Naim Matasci" ; schema:givenName "Naim" ; schema:familyName "Matasci" ]
+        [ a schema:Person ; schema:name "Helena Deus" ; schema:givenName "Helena" ; schema:familyName "Deus" ]
+        [ a schema:Person ; schema:name "Brian Sidlauskas" ; schema:givenName "Brian" ; schema:familyName "Sidlauskas" ]
+        [ a schema:Person ; schema:name "Christian M Zmasek" ; schema:givenName "Christian M" ; schema:familyName "Zmasek" ]
+        :me
+        [ a schema:Person ; schema:name "Enrico Pontelli" ; schema:givenName "Enrico" ; schema:familyName "Pontelli" ]
+        [ a schema:Person ; schema:name "Karen Cranston" ; schema:givenName "Karen" ; schema:familyName "Cranston" ]
+        [ a schema:Person ; schema:name "Rutger Vos" ; schema:givenName "Rutger" ; schema:familyName "Vos" ]
+        [ a schema:Person ; schema:name "Campbell O Webb" ; schema:givenName "Campbell O" ; schema:familyName "Webb" ]
+        [ a schema:Person ; schema:name "Luke J Harmon" ; schema:givenName "Luke J" ; schema:familyName "Harmon" ]
+        [ a schema:Person ; schema:name "Megan Pirrung" ; schema:givenName "Megan" ; schema:familyName "Pirrung" ]
+        [ a schema:Person ; schema:name "Brian O'Meara" ; schema:givenName "Brian" ; schema:familyName "O'Meara" ]
+        [ a schema:Person ; schema:name "Matthew W Pennell" ; schema:givenName "Matthew W" ; schema:familyName "Pennell" ]
+        [ a schema:Person ; schema:name "Siavash Mirarab" ; schema:givenName "Siavash" ; schema:familyName "Mirarab" ]
+        [ a schema:Person ; schema:name "Michael S Rosenberg" ; schema:givenName "Michael S" ; schema:familyName "Rosenberg" ]
+        [ a schema:Person ; schema:name "James P Balhoff" ; schema:givenName "James P" ; schema:familyName "Balhoff" ]
+        [ a schema:Person ; schema:name "Holly M Bik" ; schema:givenName "Holly M" ; schema:familyName "Bik" ]
+        [ a schema:Person ; schema:name "Tracy A Heath" ; schema:givenName "Tracy A" ; schema:familyName "Heath" ]
+        [ a schema:Person ; schema:name "Peter E Midford" ; schema:givenName "Peter E" ; schema:familyName "Midford" ]
+        [ a schema:Person ; schema:name "Joseph W Brown" ; schema:givenName "Joseph W" ; schema:familyName "Brown" ]
+        [ a schema:Person ; schema:name "Emily Jane McTavish" ; schema:givenName "Emily Jane" ; schema:familyName "McTavish" ]
+        [ a schema:Person ; schema:name "Jeet Sukumaran" ; schema:givenName "Jeet" ; schema:familyName "Sukumaran" ]
+        [ a schema:Person ; schema:name "Mark Westneat" ; schema:givenName "Mark" ; schema:familyName "Westneat" ]
+        [ a schema:Person ; schema:name "Michael E Alfaro" ; schema:givenName "Michael E" ; schema:familyName "Alfaro" ]
+        [ a schema:Person ; schema:name "Aaron Steele" ; schema:givenName "Aaron" ; schema:familyName "Steele" ]
+        [ a schema:Person ; schema:name "Greg Jordan" ; schema:givenName "Greg" ; schema:familyName "Jordan" ]
+    ) ;
+    schema:datePublished "2013-05-13"^^xsd:date ;
+    schema:isPartOf [ schema:name "BMC Bioinformatics" ] ;
+    schema:volumeNumber "14" ;
+    schema:issueNumber "1" ;
+    schema:identifier "10.1186/1471-2105-14-158" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.3897/zookeys.209.3247> a schema:ScholarlyArticle ;
+    schema:name "From documents to datasets: A MediaWiki-based method of annotating and extracting species observations in century-old field notebooks" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Andrea Thomer" ; schema:givenName "Andrea" ; schema:familyName "Thomer" ]
+        :me
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+        [ a schema:Person ; schema:name "David Bloom" ; schema:givenName "David" ; schema:familyName "Bloom" ]
+        [ a schema:Person ; schema:name "Laura Russell" ; schema:givenName "Laura" ; schema:familyName "Russell" ]
+    ) ;
+    schema:datePublished "2012-07-20"^^xsd:date ;
+    schema:isPartOf [ schema:name "ZooKeys" ] ;
+    schema:volumeNumber "209" ;
+    schema:pagination "235-253" ;
+    schema:identifier "10.3897/zookeys.209.3247" ;
+    ggv:cvPriority 2 .
+
+<https://doi.org/10.1016/j.ympev.2011.11.034> a schema:ScholarlyArticle ;
+    schema:name "Is the COI barcoding gene involved in speciation through intergenomic conflict?" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Shiyang Kwong" ; schema:givenName "Shiyang" ; schema:familyName "Kwong" ]
+        [ a schema:Person ; schema:name "Amrita Srivathsan" ; schema:givenName "Amrita" ; schema:familyName "Srivathsan" ]
+        :me
+        [ a schema:Person ; schema:name "Rudolf Meier" ; schema:givenName "Rudolf" ; schema:familyName "Meier" ]
+    ) ;
+    schema:datePublished "2012-03"^^xsd:gYearMonth ;
+    schema:isPartOf [ schema:name "Molecular Phylogenetics and Evolution" ] ;
+    schema:volumeNumber "62" ;
+    schema:issueNumber "3" ;
+    schema:pagination "1009-1012" ;
+    schema:identifier "10.1016/j.ympev.2011.11.034" ;
+    ggv:cvPriority 3 .
+
+<https://doi.org/10.1111/j.1096-0031.2010.00329.x> a schema:ScholarlyArticle ;
+    schema:name "SequenceMatrix: concatenation software for the fast assembly of multi-gene datasets with character set and codon information" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "David J. Lohman" ; schema:givenName "David J." ; schema:familyName "Lohman" ]
+        [ a schema:Person ; schema:name "Rudolf Meier" ; schema:givenName "Rudolf" ; schema:familyName "Meier" ]
+    ) ;
+    schema:datePublished "2011-03-08"^^xsd:date ;
+    schema:isPartOf [ schema:name "Cladistics" ] ;
+    schema:volumeNumber "27" ;
+    schema:issueNumber "2" ;
+    schema:pagination "171-180" ;
+    schema:identifier "10.1111/j.1096-0031.2010.00329.x" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.1163/ej.9789004148970.I-459.55> a schema:Chapter ;
+    schema:name "Biodiversity research based on taxonomic revisions: a tale of unrealized opportunities" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Torsten Dikow" ; schema:givenName "Torsten" ; schema:familyName "Dikow" ]
+        [ a schema:Person ; schema:name "Rudolf Meier" ; schema:givenName "Rudolf" ; schema:familyName "Meier" ]
+        :me
+        [ a schema:Person ; schema:name "Jason G. H. Londt" ; schema:givenName "Jason G. H." ; schema:familyName "Londt" ]
+    ) ;
+    schema:datePublished "2009"^^xsd:gYear ;
+    schema:isPartOf [ schema:name "Diptera Diversity: Status, Challenges and Tools" ] ;
+    schema:pagination "323-346" ;
+    schema:publisher [ schema:name "Koninklijke Brill NV" ] ;
+    schema:url <http://www.tdvia.de/pdf/dikow_etal_2009.pdf> ;
+    schema:identifier "10.1163/ej.9789004148970.I-459.55" ;
+    ggv:cvPriority 1 .
+
+<https://doi.org/10.1080/10635150600969864> a schema:ScholarlyArticle ;
+    schema:name "DNA Barcoding and Taxonomy in Diptera: A Tale of High Intraspecific Variability and Low Identification Success" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Rudolf Meier" ; schema:givenName "Rudolf" ; schema:familyName "Meier" ]
+        [ a schema:Person ; schema:name "Shiyang Kwong" ; schema:givenName "Shiyang" ; schema:familyName "Kwong" ]
+        :me
+        [ a schema:Person ; schema:name "Peter K. L. Ng" ; schema:givenName "Peter K. L." ; schema:familyName "Ng" ]
+    ) ;
+    schema:datePublished "2006-10-01"^^xsd:date ;
+    schema:isPartOf [ schema:name "Systematic Biology" ] ;
+    schema:volumeNumber "55" ;
+    schema:issueNumber "5" ;
+    schema:pagination "715-728" ;
+    schema:identifier "10.1080/10635150600969864" ;
+    ggv:cvPriority 1 .
+
+# --- Talks without a DOI ---
+
+pub:tdwg-2016-computable-clades a schema:PresentationDigitalDocument ;
+    schema:name "Creating computable definitions for clades using the Web Ontology Language (OWL)" ;
+    schema:author (
+        :me
+        <https://orcid.org/0000-0001-9107-0714>
+        <https://orcid.org/0000-0002-7157-9414>
+    ) ;
+    schema:datePublished "2016-12-06"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "TDWG 2016 Annual Conference" ; schema:location "Santa Clara de San Carlos, Costa Rica" ] ;
+    schema:url <https://speakerdeck.com/gaurav/creating-computable-definitions-for-clades-using-the-web-ontology-language-owl> ;
+    schema:video <https://vimeo.com/198739085> ;
+    ggv:cvPriority 2 .
+
+pub:evolution-2016-semantic-clade a schema:PresentationDigitalDocument ;
+    schema:name "The Semantic Clade" ;
+    schema:author (
+        :me
+        <https://orcid.org/0000-0001-9107-0714>
+        <https://orcid.org/0000-0002-7157-9414>
+    ) ;
+    schema:datePublished "2016-06-18"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "Evolution 2016" ; schema:location "Austin, Texas, USA" ] ;
+    schema:url <https://speakerdeck.com/gaurav/the-semantic-clade> ;
+    schema:video <https://www.youtube.com/watch?v=_aNaAQYTNVc> ;
+    ggv:cvPriority 2 .
+
+pub:wikiconference-usa-2015-commons-metadata a schema:PresentationDigitalDocument ;
+    schema:name "Metadata from the Commons" ;
+    schema:author (
+        :me
+    ) ;
+    schema:datePublished "2015-10-09"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "WikiConference USA 2015" ; schema:location "Washington, D.C., USA" ] ;
+    ggv:cvPriority 3 .
+
+pub:vra-2015-art-of-life a schema:PresentationDigitalDocument ;
+    schema:name "Describing natural history illustrations in the Art of Life project via the Wikipedia Commons platform" ;
+    schema:author (
+        :me
+    ) ;
+    schema:datePublished "2015-03-13"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "Visual Resources Association's 33rd Annual Conference" ; schema:location "Denver, Colorado, USA" ] ;
+    schema:url <https://speakerdeck.com/gaurav/vra-2015-describing-natural-history-illustrations-in-the-art-of-life-project-via-the-wikipedia-commons-platform> ;
+    ggv:cvPriority 2 .
+
+pub:meaning-of-names-2014 a schema:PresentationDigitalDocument ;
+    schema:name "Names, meanings, and the meaninglessness of names" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2014-10-01"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "The Meaning of Names: Naming Diversity in the 21st Century" ; schema:location "University of Colorado Museum of Natural History, Boulder, Colorado, USA" ] ;
+    ggv:cvPriority 3 .
+
+pub:aou-2014-recircumscription a schema:PresentationDigitalDocument ;
+    schema:name "Measuring the outputs of taxonomy: how many species of North American birds have been recircumscribed in the last 128 years?" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Denis Lepage" ; schema:givenName "Denis" ; schema:familyName "Lepage" ]
+        <https://orcid.org/0000-0001-9107-0714>
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2014-09-26"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "AOU/COS/SCO Annual Meeting 2014" ; schema:location "Estes Park, Colorado, USA" ] ;
+    ggv:cvPriority 1 .
+
+pub:aou-2013-lumping-and-splitting a schema:PresentationDigitalDocument ;
+    schema:name "Quantifying taxonomic redescription: patterns of lumping and splitting in the last 127 years of the Check-List of North American Birds" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Denis Lepage" ; schema:givenName "Denis" ; schema:familyName "Lepage" ]
+        <https://orcid.org/0000-0001-9107-0714>
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+    ) ;
+    schema:datePublished "2013-08-14"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "AOU/COS Annual Meeting 2013" ; schema:location "Chicago, Illinois, USA" ] ;
+    schema:url <https://speakerdeck.com/gaurav/quantifying-taxonomic-redescription-patterns-of-lumping-and-splitting-in-the-last-127-years-of-the-check-list-of-north-american-birds> ;
+    ggv:cvPriority 2 .
+
+pub:mcn-2012-historical-documents a schema:PresentationDigitalDocument ;
+    schema:name "Extracting data from historical documents" ;
+    schema:author (
+        [ a schema:Person ; schema:name "Andrea Thomer" ; schema:givenName "Andrea" ; schema:familyName "Thomer" ]
+        :me
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+        [ a schema:Person ; schema:name "David Bloom" ; schema:givenName "David" ; schema:familyName "Bloom" ]
+        [ a schema:Person ; schema:name "Laura Russell" ; schema:givenName "Laura" ; schema:familyName "Russell" ]
+    ) ;
+    schema:datePublished "2012-11-08"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "Museum Computer Network 2012" ; schema:location "Seattle, Washington, USA" ] ;
+    schema:url <http://www.slideshare.net/mrvaidya/extracting-data-from-historical-documents-crowdsourcing-annotations-on-wikisource> ;
+    schema:video <http://www.youtube.com/watch?v=_FHJgI1Aj0g> ;
+    ggv:cvPriority 2 .
+
+pub:tdwg-2011-map-of-life a schema:PresentationDigitalDocument ;
+    schema:name "Map of Life" ;
+    schema:author (
+        [ a schema:Person ; schema:name "John Wieczorek" ; schema:givenName "John" ; schema:familyName "Wieczorek" ]
+        [ a schema:Person ; schema:name "Aaron Steele" ; schema:givenName "Aaron" ; schema:familyName "Steele" ]
+        [ a schema:Person ; schema:name "Walter Jetz" ; schema:givenName "Walter" ; schema:familyName "Jetz" ]
+        [ a schema:Person ; schema:name "Robert Guralnick" ; schema:givenName "Robert" ; schema:familyName "Guralnick" ]
+        [ a schema:Person ; schema:name "Andrew Hill" ; schema:givenName "Andrew" ; schema:familyName "Hill" ]
+        :me
+        [ a schema:Person ; schema:name "Dan Rosauer" ; schema:givenName "Dan" ; schema:familyName "Rosauer" ]
+    ) ;
+    schema:datePublished "2011-10-20"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "TDWG 2011" ; schema:location "New Orleans, Louisiana, USA" ] ;
+    schema:url <https://speakerdeck.com/gaurav/map-of-life-computer-demo-at-tdwg-2011> ;
+    ggv:cvPriority 3 .
+
+pub:hennig-2009-sequencematrix a schema:PresentationDigitalDocument ;
+    schema:name "SequenceMatrix: Gene concatenation made easy" ;
+    schema:author (
+        :me
+        [ a schema:Person ; schema:name "Rudolf Meier" ; schema:givenName "Rudolf" ; schema:familyName "Meier" ]
+        [ a schema:Person ; schema:name "David Lohman" ; schema:givenName "David" ; schema:familyName "Lohman" ]
+    ) ;
+    schema:datePublished "2009-06-26"^^xsd:date ;
+    schema:recordedAt [ a schema:Event ; schema:name "Hennig XXVIII" ; schema:location "Singapore" ] ;
+    ggv:cvPriority 2 .
+
+# --- Co-authors with an ORCID ---
+
+<https://orcid.org/0000-0002-6704-9306> a schema:Person ;
+    schema:name "Karamarie Fecho" ;
+    schema:givenName "Karamarie" ;
+    schema:familyName "Fecho" .
+
+<https://orcid.org/0000-0001-8060-5955> a schema:Person ;
+    schema:name "Gwênlyn Glusman" ;
+    schema:givenName "Gwênlyn" ;
+    schema:familyName "Glusman" .
+
+<https://orcid.org/0000-0003-0067-194X> a schema:Person ;
+    schema:name "Sergio E. Baranzini" ;
+    schema:givenName "Sergio E." ;
+    schema:familyName "Baranzini" .
+
+<https://orcid.org/0000-0002-9491-7674> a schema:Person ;
+    schema:name "Chris Bizon" ;
+    schema:givenName "Chris" ;
+    schema:familyName "Bizon" .
+
+<https://orcid.org/0000-0002-1048-5019> a schema:Person ;
+    schema:name "Matthew Brush" ;
+    schema:givenName "Matthew" ;
+    schema:familyName "Brush" .
+
+<https://orcid.org/0000-0003-4730-5293> a schema:Person ;
+    schema:name "William Byrd" ;
+    schema:givenName "William" ;
+    schema:familyName "Byrd" .
+
+<https://orcid.org/0000-0002-6823-9275> a schema:Person ;
+    schema:name "Lawrence Chung" ;
+    schema:givenName "Lawrence" ;
+    schema:familyName "Chung" .
+
+<https://orcid.org/0000-0003-3499-6902> a schema:Person ;
+    schema:name "Andrew Crouse" ;
+    schema:givenName "Andrew" ;
+    schema:familyName "Crouse" .
+
+<https://orcid.org/0000-0001-8732-0928> a schema:Person ;
+    schema:name "Eric Deutsch" ;
+    schema:givenName "Eric" ;
+    schema:familyName "Deutsch" .
+
+<https://orcid.org/0000-0003-4727-9435> a schema:Person ;
+    schema:name "Michel Dumontier" ;
+    schema:givenName "Michel" ;
+    schema:familyName "Dumontier" .
+
+<https://orcid.org/0000-0002-1035-3294> a schema:Person ;
+    schema:name "Aleksandra Foksinska" ;
+    schema:givenName "Aleksandra" ;
+    schema:familyName "Foksinska" .
+
+<https://orcid.org/0000-0001-6103-7606> a schema:Person ;
+    schema:name "Jennifer Hadlock" ;
+    schema:givenName "Jennifer" ;
+    schema:familyName "Hadlock" .
+
+<https://orcid.org/0000-0001-5510-6409> a schema:Person ;
+    schema:name "Kaiwen He" ;
+    schema:givenName "Kaiwen" ;
+    schema:familyName "He" .
+
+<https://orcid.org/0000-0002-3545-4665> a schema:Person ;
+    schema:name "Sui Huang" ;
+    schema:givenName "Sui" ;
+    schema:familyName "Huang" .
+
+<https://orcid.org/0000-0003-2637-0918> a schema:Person ;
+    schema:name "Robert Hubal" ;
+    schema:givenName "Robert" ;
+    schema:familyName "Hubal" .
+
+<https://orcid.org/0000-0001-5608-5224> a schema:Person ;
+    schema:name "Gregory M. Hyde" ;
+    schema:givenName "Gregory M." ;
+    schema:familyName "Hyde" .
+
+<https://orcid.org/0000-0003-0100-5826> a schema:Person ;
+    schema:name "Sharat Israni" ;
+    schema:givenName "Sharat" ;
+    schema:familyName "Israni" .
+
+<https://orcid.org/0009-0007-5582-6597> a schema:Person ;
+    schema:name "Kelyne Kenmogne" ;
+    schema:givenName "Kelyne" ;
+    schema:familyName "Kenmogne" .
+
+<https://orcid.org/0000-0002-0640-954X> a schema:Person ;
+    schema:name "David Koslicki" ;
+    schema:givenName "David" ;
+    schema:familyName "Koslicki" .
+
+<https://orcid.org/0009-0003-0689-245X> a schema:Person ;
+    schema:name "Jana Dorfman Marcette" ;
+    schema:givenName "Jana Dorfman" ;
+    schema:familyName "Marcette" .
+
+<https://orcid.org/0000-0003-4491-8107> a schema:Person ;
+    schema:name "Ewy A. Mathe" ;
+    schema:givenName "Ewy A." ;
+    schema:familyName "Mathe" .
+
+<https://orcid.org/0009-0003-9477-1809> a schema:Person ;
+    schema:name "Abrar Mesbah" ;
+    schema:givenName "Abrar" ;
+    schema:familyName "Mesbah" .
+
+<https://orcid.org/0000-0002-8719-7760> a schema:Person ;
+    schema:name "Sierra A. T. Moxon" ;
+    schema:givenName "Sierra A. T." ;
+    schema:familyName "Moxon" .
+
+<https://orcid.org/0000-0002-6601-2165> a schema:Person ;
+    schema:name "Christopher J. Mungall" ;
+    schema:givenName "Christopher J." ;
+    schema:familyName "Mungall" .
+
+<https://orcid.org/0000-0002-0851-1150> a schema:Person ;
+    schema:name "John Osborne" ;
+    schema:givenName "John" ;
+    schema:familyName "Osborne" .
+
+<https://orcid.org/0009-0001-4360-0458> a schema:Person ;
+    schema:name "Carrie Pasfield" ;
+    schema:givenName "Carrie" ;
+    schema:familyName "Pasfield" .
+
+<https://orcid.org/0000-0001-8836-1246> a schema:Person ;
+    schema:name "Guangrong Qin" ;
+    schema:givenName "Guangrong" ;
+    schema:familyName "Qin" .
+
+<https://orcid.org/0000-0002-2168-5403> a schema:Person ;
+    schema:name "Stephen A. Ramsey" ;
+    schema:givenName "Stephen A." ;
+    schema:familyName "Ramsey" .
+
+<https://orcid.org/0000-0002-2170-2250> a schema:Person ;
+    schema:name "Justin Reese" ;
+    schema:givenName "Justin" ;
+    schema:familyName "Reese" .
+
+<https://orcid.org/0000-0003-4524-0107> a schema:Person ;
+    schema:name "Jared C. Roach" ;
+    schema:givenName "Jared C." ;
+    schema:familyName "Roach" .
+
+<https://orcid.org/0009-0002-4870-3613> a schema:Person ;
+    schema:name "Reese Rose" ;
+    schema:givenName "Reese" ;
+    schema:familyName "Rose" .
+
+<https://orcid.org/0000-0002-3490-9306> a schema:Person ;
+    schema:name "Karthik Soman" ;
+    schema:givenName "Karthik" ;
+    schema:familyName "Soman" .
+
+<https://orcid.org/0000-0002-9859-4104> a schema:Person ;
+    schema:name "Andrew I. Su" ;
+    schema:givenName "Andrew I." ;
+    schema:familyName "Su" .
+
+<https://orcid.org/0000-0002-4679-805X> a schema:Person ;
+    schema:name "Casey Ta" ;
+    schema:givenName "Casey" ;
+    schema:familyName "Ta" .
+
+<https://orcid.org/0000-0001-7048-8812> a schema:Person ;
+    schema:name "Rosina Weber" ;
+    schema:givenName "Rosina" ;
+    schema:familyName "Weber" .
+
+<https://orcid.org/0000-0002-1481-2304> a schema:Person ;
+    schema:name "Qi Wei" ;
+    schema:givenName "Qi" ;
+    schema:familyName "Wei" .
+
+<https://orcid.org/0000-0001-8020-916X> a schema:Person ;
+    schema:name "Mark Williams" ;
+    schema:givenName "Mark" ;
+    schema:familyName "Williams" .
+
+<https://orcid.org/0000-0002-2629-6124> a schema:Person ;
+    schema:name "Chunlei Wu" ;
+    schema:givenName "Chunlei" ;
+    schema:familyName "Wu" .
+
+<https://orcid.org/0000-0003-2975-882X> a schema:Person ;
+    schema:name "Colleen Xu" ;
+    schema:givenName "Colleen" ;
+    schema:familyName "Xu" .
+
+<https://orcid.org/0000-0002-2463-6711> a schema:Person ;
+    schema:name "Chase Yakaboski" ;
+    schema:givenName "Chase" ;
+    schema:familyName "Yakaboski" .
+
+<https://orcid.org/0000-0002-7157-9414> a schema:Person ;
+    schema:name "Nico Cellinese" ;
+    schema:givenName "Nico" ;
+    schema:familyName "Cellinese" .
+
+<https://orcid.org/0000-0001-9107-0714> a schema:Person ;
+    schema:name "Hilmar Lapp" ;
+    schema:givenName "Hilmar" ;
+    schema:familyName "Lapp" .
+
+<https://orcid.org/0000-0002-1780-9872> a schema:Person ;
+    schema:name "Daniel Korn" ;
+    schema:givenName "Daniel" ;
+    schema:familyName "Korn" .
+
+<https://orcid.org/0000-0003-3802-8896> a schema:Person ;
+    schema:name "Alexander Tropsha" ;
+    schema:givenName "Alexander" ;
+    schema:familyName "Tropsha" .
+
+<https://orcid.org/0000-0002-8688-6599> a schema:Person ;
+    schema:name "James Balhoff" ;
+    schema:givenName "James" ;
+    schema:familyName "Balhoff" .
+
+<https://orcid.org/0000-0002-4852-2567> a schema:Person ;
+    schema:name "Vijay Barve" ;
+    schema:givenName "Vijay" ;
+    schema:familyName "Barve" .
+
+<https://orcid.org/0000-0002-3724-4610> a schema:Person ;
+    schema:name "Akito Kawahara" ;
+    schema:givenName "Akito" ;
+    schema:familyName "Kawahara" .
+
+<https://orcid.org/0000-0002-2339-655X> a schema:Person ;
+    schema:name "David Plotkin" ;
+    schema:givenName "David" ;
+    schema:familyName "Plotkin" .
+
+<https://orcid.org/0000-0001-5354-6048> a schema:Person ;
+    schema:name "Katja Seltmann" ;
+    schema:givenName "Katja" ;
+    schema:familyName "Seltmann" .
+
+<https://orcid.org/0000-0001-8815-0078> a schema:Person ;
+    schema:name "Ramona Walls" ;
+    schema:givenName "Ramona" ;
+    schema:familyName "Walls" .
+
+<https://orcid.org/0000-0002-5640-5491> a schema:Person ;
+    schema:name "Matt Yoder" ;
+    schema:givenName "Matt" ;
+    schema:familyName "Yoder" .
+
+<https://orcid.org/0000-0003-4389-4270> a schema:Person ;
+    schema:name "Guanyang Zhang" ;
+    schema:givenName "Guanyang" ;
+    schema:familyName "Zhang" .

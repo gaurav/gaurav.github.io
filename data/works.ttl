@@ -1,0 +1,332 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# Software, web pages and documents. Publications and talks are in
+# publications.ttl. Software is identified by the IRI of its repository or
+# homepage. schema:dateCreated and schema:dateModified are the first and last
+# dates I worked on something.
+
+# --- NCATS Biomedical Data Translator ---
+
+<https://github.com/TranslatorSRI/Babel> a schema:SoftwareSourceCode ;
+    schema:name "Babel" ;
+    schema:description "A Snakemake-based Python data pipeline for generating the biomedical concept clique information used by Node Normalization and Name Resolution." ;
+    schema:codeRepository <https://github.com/TranslatorSRI/Babel> ;
+    schema:about topic:python ;
+    ggv:cvPriority 1 .
+
+<https://github.com/TranslatorSRI/NodeNormalization> a schema:SoftwareSourceCode ;
+    schema:name "Node Normalization" ;
+    schema:description "A Python web app for normalizing biomedical concept identifiers and Translator API (TRAPI) messages." ;
+    schema:codeRepository <https://github.com/TranslatorSRI/NodeNormalization> ;
+    schema:about topic:python, topic:web-apis ;
+    ggv:cvPriority 1 .
+
+<https://github.com/TranslatorSRI/NameResolution> a schema:SoftwareSourceCode ;
+    schema:name "Name Resolution" ;
+    schema:description "A Python web app for searching for biomedical concept identifiers using names and synonyms." ;
+    schema:codeRepository <https://github.com/TranslatorSRI/NameResolution> ;
+    schema:about topic:python, topic:web-apis ;
+    ggv:cvPriority 1 .
+
+<https://github.com/TranslatorSRI/babel-validation> a schema:SoftwareSourceCode ;
+    schema:name "Babel Validation" ;
+    schema:description "A set of Scala and Vue/JavaScript tools, started by me, for validating Babel cliques and Node Normalization/Name Resolution endpoints." ;
+    schema:codeRepository <https://github.com/TranslatorSRI/babel-validation> ;
+    schema:about topic:scala, topic:vue-js, topic:javascript, topic:software-testing ;
+    ggv:cvPriority 2 .
+
+<https://github.com/ExposuresProvider/cam-pipeline> a schema:SoftwareSourceCode ;
+    schema:name "CAM-Pipeline" ;
+    schema:description "A data pipeline using Make, Scala and Souffle to convert biomedical pathway information from a variety of data sources into the TRAPI format for use by Translator applications." ;
+    schema:codeRepository <https://github.com/ExposuresProvider/cam-pipeline> ;
+    schema:about topic:scala ;
+    ggv:cvPriority 2 .
+
+<https://github.com/ExposuresProvider/cam-kp-api> a schema:SoftwareSourceCode ;
+    schema:name "CAM-KP-API" ;
+    schema:description "A Scala web app for making CAM-KP biomedical pathway information accessible via TRAPI. Now replaced with the ORION pipeline and Plater tool, but the source code is still available." ;
+    schema:codeRepository <https://github.com/ExposuresProvider/cam-kp-api> ;
+    schema:dateCreated "2022"^^xsd:gYear ;
+    schema:dateModified "2023"^^xsd:gYear ;
+    schema:about topic:scala, topic:web-apis ;
+    ggv:cvPriority 2 .
+
+# --- NIH HEAL Data Stewards ---
+
+<https://heal.renci.org/> a schema:SoftwareSourceCode ;
+    schema:name "HEAL Semantic Search" ;
+    schema:description "A search engine for HEAL data, built on Dug, a semantic search engine developed at RENCI." ;
+    schema:codeRepository <https://github.com/helxplatform/dug> ;
+    schema:about topic:python ;
+    ggv:cvPriority 1 .
+
+# --- Web pages about roles and projects ---
+
+<https://github.com/phyloref> a schema:WebPage ;
+    schema:name "Phyloreferencing source code, issues and project management on GitHub" ;
+    ggv:cvPriority 2 .
+
+<https://www.nescent.org/science/awards_summary.php-id=374.html> a schema:WebPage ;
+    schema:name "Description of my project on NESCent's website" ;
+    ggv:cvPriority 3 .
+
+<https://www.abbyy.com/customer-stories/abbyy-recognition-server-proves-to-be-credible-infrastructure-for-online-services-ocr-terminal/> a schema:WebPage ;
+    schema:name "Description of OCR Terminal on ABBYY's website" ;
+    ggv:cvPriority 3 .
+
+<https://web.archive.org/web/20080521174221/http://evolution.science.nus.edu.sg/people/gaurav/> a schema:WebPage ;
+    schema:name "My description on the Evolutionary Biology Laboratory's website (archived)" ;
+    ggv:cvPriority 3 .
+
+<https://meta.wikimedia.org/wiki/North_Carolina_Wikipedians> a schema:WebPage ;
+    schema:name "North Carolina Wikipedians User Group" ;
+    ggv:cvPriority 3 .
+
+# --- Migrated from the earlier version of this site ---
+
+<https://github.com/cancerDHC/csv2caDSR> a schema:SoftwareSourceCode ;
+    schema:name "csv2caDSR" ;
+    schema:description """A tool for harmonizing biomedical data using the Cancer Data Standards Registry and Repository (caDSR) as a source of validation information.""" ;
+    schema:codeRepository <https://github.com/cancerDHC/csv2caDSR> ;
+    schema:dateCreated "2020-07-28"^^xsd:date ;
+    schema:dateModified "2020-12-04"^^xsd:date ;
+    schema:about topic:scala, topic:cadsr, topic:pfb, topic:cedar-workbench ;
+    schema:featureList "Harmonize input data against the caDSR." ;
+    schema:featureList """Store harmonization information (such as mappings from values in data files to concepts in vocabularies) in a JSON format that can be converted into other mapping formats if needed.""" ;
+    schema:featureList """Export harmonized data in a variety of formats, such as the Portable Format for Biomedical Data (PFB) and the CEDAR Instance format.""" ;
+    ggv:cvPriority 2 .
+
+<https://github.com/cancerDHC/umls-rrf-scala> a schema:SoftwareSourceCode ;
+    schema:name "UMLS-RRF-Scala" ;
+    schema:description """A set of tools for identifying mappings from terms in one vocabulary to others, intending to be used to provide mappings from closed-source vocabularies to open-access vocabularies.""" ;
+    schema:codeRepository <https://github.com/cancerDHC/umls-rrf-scala> ;
+    schema:dateCreated "2020-03-30"^^xsd:date ;
+    schema:dateModified "2020-11-04"^^xsd:date ;
+    schema:about topic:scala, topic:umls, topic:sssom ;
+    schema:featureList """Extract individual mappings from the Unified Medical Language System (UMLS) Metathesaurus as SSSOM files.""" ;
+    schema:featureList """Use web services (such as BioPortal and the EMBL-EBI Ontology Lookup Service) to find additional mappings between vocabularies.""" ;
+    ggv:cvPriority 2 .
+
+<http://shacli.org/> a schema:SoftwareSourceCode ;
+    schema:name "SHACLI" ;
+    schema:description """A command-line interface (CLI) for the Shapes Constraint Language (SHACL) to validate RDF data against SHACL shapes with improved error messages. This was part of a project to simplify data model creation, so that one document can be used to produce both the documentation and can be used to validate input data.""" ;
+    schema:codeRepository <https://github.com/gaurav/shacli> ;
+    schema:dateCreated "2019-10-30"^^xsd:date ;
+    schema:dateModified "2020-05-26"^^xsd:date ;
+    schema:about topic:scala, topic:apache-maven, topic:coursier, topic:shacl, topic:rdf, topic:web-apis ;
+    schema:featureList "Validate RDF data against SHACL shapes." ;
+    schema:featureList "Improved error messages as compared to other SHACL validators." ;
+    schema:featureList "Published to the Maven repository, so that it is easy to install via Coursier or other Maven tools." ;
+    ggv:cvPriority 3 .
+
+<https://github.com/NCATS-Gamma/omnicorp> a schema:SoftwareSourceCode ;
+    schema:name "Omnicorp and OmniCORD" ;
+    schema:description """I built upon the existing Omnicorp tool to improve the RDF data being produced by it, such as authorship information. I also wrote OmniCORD, a variant of Omnicorp for extracting entities from the COVID-19 Open Research Dataset (CORD-19).""" ;
+    schema:codeRepository <https://github.com/NCATS-Gamma/omnicorp> ;
+    schema:dateCreated "2019-10-23"^^xsd:date ;
+    schema:dateModified "2020-11-08"^^xsd:date ;
+    schema:about topic:scala, topic:rdf, topic:shacl ;
+    schema:featureList "Extract terminologies from the MEDLINE/PubMed Baseline Repository and export them as RDF." ;
+    schema:featureList "Extract terminologies from the COVID-19 Open Research Dataset (CORD-19) and export them as RDF." ;
+    schema:featureList "Validate produced RDF information against SHACL shapes using SHACLI." ;
+    ggv:cvPriority 2 .
+
+<https://github.com/phyloref/phyx.js> a schema:SoftwareSourceCode ;
+    schema:name "Phyx.js" ;
+    schema:description """A software library for reading and validating Phyx files for storing clade definitions, which can convert them into OWL ontologies for publication and reasoning.""" ;
+    schema:codeRepository <https://github.com/phyloref/phyx.js> ;
+    schema:dateCreated "2019-01-18"^^xsd:date ;
+    schema:about topic:javascript, topic:npm, topic:web-ontology-language, topic:json, topic:json-ld ;
+    schema:featureList "Read and validate Phyx files." ;
+    schema:featureList "Convert Phyx files into OWL ontologies for publication and reasoning." ;
+    schema:featureList "Includes a test of phyloreferences on every possible topology up to 6 leaf nodes." ;
+    ggv:cvPriority 2 .
+
+<https://github.com/phyloref/jphyloref> a schema:SoftwareSourceCode ;
+    schema:name "JPhyloRef" ;
+    schema:description """A Java-based command line tool for reasoning over and testing ontologies that include phyloreferences.""" ;
+    schema:codeRepository <https://github.com/phyloref/jphyloref> ;
+    schema:dateCreated "2017-09-25"^^xsd:date ;
+    schema:dateModified "2020-05-18"^^xsd:date ;
+    schema:about topic:java, topic:web-ontology-language, topic:json-ld, topic:software-testing, topic:web-apis ;
+    schema:featureList """Reason over ontologies containing phyloreferences and phylogenies to report on which nodes each phyloreference resolves to.""" ;
+    schema:featureList "Test whether ontologies containing phyloreferences and reference phylogenies resolve as expected." ;
+    schema:featureList "Run as a web server to serve a web API as a backend for Klados and other services." ;
+    ggv:cvPriority 2 .
+
+<https://github.com/phyloref/klados> a schema:SoftwareSourceCode ;
+    schema:name "Klados" ;
+    schema:description "A single-page application for curating, testing and resolving phyloreferences." ;
+    schema:dateCreated "2017-10-12"^^xsd:date ;
+    schema:dateModified "2020-08-02"^^xsd:date ;
+    schema:about topic:javascript, topic:vue-js, topic:json, topic:web-apis ;
+    schema:featureList "Provides a graphical user interface for reading and writing Phyx files describing phyloreferences." ;
+    schema:featureList """Allows users to add and visualize phylogenies, and test resolution of phyloreferences on those phylogenies.""" ;
+    schema:featureList "Export Phyx files as OWL ontologies." ;
+    ggv:cvPriority 3 .
+
+<https://github.com/phyloref/open-tree-resolver> a schema:SoftwareSourceCode ;
+    schema:name "Open Tree Resolver" ;
+    schema:description "A single-page application for testing phyloreference resolution on the Open Tree of Life." ;
+    schema:dateCreated "2019-02-22"^^xsd:date ;
+    schema:dateModified "2020-09-07"^^xsd:date ;
+    schema:about topic:javascript, topic:vue-js, topic:web-apis ;
+    schema:featureList "Upload OWL ontologies representing phyloreferences as JSON-LD files." ;
+    schema:featureList """Reason over the phyloreferences to resolve them on the relevant section of the Synthetic Tree as downloaded via Open Tree of Life APIs.""" ;
+    ggv:cvPriority 3 .
+
+<https://github.com/phyloref/phyloref-ontology> a schema:SoftwareSourceCode ;
+    schema:name "Phyloref Ontology" ;
+    schema:description "An ontology containing terms used to concisely and precisely define phyloreferences." ;
+    schema:dateCreated "2013-06-12"^^xsd:date ;
+    schema:dateModified "2020-11-19"^^xsd:date ;
+    schema:about topic:web-ontology-language, topic:ontologies ;
+    schema:featureList "My contribution here was mainly to suggest some additional terms." ;
+    ggv:cvPriority 3 .
+
+<https://github.com/phyloref/clade-ontology> a schema:SoftwareSourceCode ;
+    schema:name "Clade Ontology" ;
+    schema:description "An ontology containing phyloreferences translated from published clade definitions." ;
+    schema:dateCreated "2017-06-20"^^xsd:date ;
+    schema:dateModified "2020-05-22"^^xsd:date ;
+    schema:about topic:javascript, topic:web-ontology-language, topic:ontologies ;
+    schema:featureList "A Node.js-based workflow for converting folders of Phyx files into a single large OWL ontology." ;
+    schema:featureList "Includes tools for testing resolution of all included Phyx files." ;
+    ggv:cvPriority 3 .
+
+<https://github.com/gaurav/scinames> a schema:SoftwareSourceCode ;
+    schema:name "SciNames" ;
+    schema:description """A graphical user interface (GUI) for processing changes among taxonomic checklists. SciNames imports multiple taxonomic checklists into a single XML file, and then generates lists of changes between those checklists. Users can then use the GUI to annotate these changes, recording why each change had occurred and what sort of change it was. SciNames can then calculate some statistics on the changes.""" ;
+    schema:codeRepository <https://github.com/gaurav/scinames> ;
+    schema:dateCreated "2017-01-01"^^xsd:date ;
+    schema:dateModified "2019-05-26"^^xsd:date ;
+    schema:about topic:java, topic:java-swing, topic:xml ;
+    schema:featureList """Convert taxonomic checklists into XML representations that store both multiple taxonomic checklists as well as annotated changes between them.""" ;
+    schema:featureList """Provides a graphical user interface (GUI) showing changes between checklists and allowing those changes to be modified or annotated.""" ;
+    schema:featureList """Calculates measures of stability among a series of checklists over time and exports data in formats amenable for rendering as graphs.""" ;
+    ggv:cvPriority 2 .
+
+<https://github.com/gaurav/biburi> a schema:SoftwareSourceCode ;
+    schema:name "BibURI" ;
+    schema:description """A Ruby Gem to extract BibTeX information from a number of bibliographic resources, such as DOIs and COinS webpages. I wrote this at the first TaxonWorks hackathon.""" ;
+    schema:dateCreated "2013-10-01"^^xsd:date ;
+    schema:dateModified "2014-01-27"^^xsd:date ;
+    schema:about topic:ruby, topic:bibtex ;
+    schema:featureList "Extract a BibTeX entry given a DOI." ;
+    schema:featureList "Extract a BibTeX entry given a webpage with COinS." ;
+    ggv:cvPriority 3 .
+
+<https://github.com/MapofLife/vernacular-names> a schema:SoftwareSourceCode ;
+    schema:name "Vernacular Names" ;
+    schema:description """A web application for managing the synthesis and verification of vernacular name information for Map of Life.""" ;
+    schema:codeRepository <https://github.com/MapofLife/vernacular-names> ;
+    schema:dateCreated "2014-02-28"^^xsd:date ;
+    schema:dateModified "2015-07-24"^^xsd:date ;
+    schema:about topic:python, topic:postgresql ;
+    schema:featureList "Lists all vernacular names across multiple languages for each taxonomic name." ;
+    schema:featureList "Includes scripts for importing particular vernacular name databases into this system." ;
+    schema:featureList "Allow curators to improve vernacular names." ;
+    schema:featureList "Produce reports on vernacular name coverage across important languages." ;
+    schema:featureList "Use regular expressions to make multiple simulatenous changes." ;
+    ggv:cvPriority 2 .
+
+<https://github.com/gaurav/taxrefine> a schema:SoftwareSourceCode ;
+    schema:name "TaxRefine" ;
+    schema:description """Provides an OpenRefine reconcilation service API for matching taxonomic names against several services.""" ;
+    schema:codeRepository <https://github.com/gaurav/taxrefine> ;
+    schema:dateCreated "2013-06-17"^^xsd:date ;
+    schema:dateModified "2014-05-28"^^xsd:date ;
+    schema:about topic:perl, topic:openrefine, topic:web-apis ;
+    schema:featureList """Queries multiple taxonomic name resolution services to provide several possible resolutions to a user.""" ;
+    ggv:cvPriority 3 .
+
+<https://blog.vertnet.org/post/56169017224/taxonomic-validation-vaidya> a schema:BlogPosting ;
+    schema:name "Validating scientific names with the GBIF Checklist Bank" ;
+    schema:description "A blog post describing TaxRefine." ;
+    schema:datePublished "2013-07-22"^^xsd:date ;
+    ggv:cvPriority 2 .
+
+<https://github.com/dbpedia/extraction-framework> a schema:SoftwareSourceCode ;
+    schema:name "DBpedia Extraction Framework" ;
+    schema:description """I made some improvements to the DBpedia Extraction Framework to allow them to extract information from the Wikimedia Commons.""" ;
+    schema:codeRepository <https://github.com/dbpedia/extraction-framework/commits?author=gaurav> ;
+    schema:dateCreated "2014-05-31"^^xsd:date ;
+    schema:dateModified "2014-08-18"^^xsd:date ;
+    schema:about topic:scala, topic:rdf, topic:mediawiki, topic:wikimedia-commons ;
+    schema:featureList """Added support for extracting metadata regarding media files in the Wikimedia Commons, including links to the raw files themselves.""" ;
+    schema:featureList """Added support for identifying templates that indicated open access licenses so that these could be included in the RDF generated.""" ;
+    schema:featureList "Added support for extracting annotations for parts of an image and exporting those in RDF." ;
+    ggv:cvPriority 3 .
+
+<https://www.google-melange.com/archive/gsoc/2014/orgs/dbpediaspotlight/projects/gaurav.html> a schema:WebPage ;
+    schema:name "Project description on Google Summer of Code's website" ;
+    ggv:cvPriority 3 .
+
+<https://commons.wikimedia.org/wiki/User:Gaurav/DBpedia> a schema:WebPage ;
+    schema:name "Project report on the Wikimedia Commons" ;
+    ggv:cvPriority 3 .
+
+<https://docs.google.com/document/d/1jjHMjWWnsErTLtms5MVuBg2wE6wtOuGmA0-UVSk5_Ts/edit> a schema:DigitalDocument ;
+    schema:name "Art of Life Schema" ;
+    schema:description """I worked with my PhD advisor and some librarians at the BHL to develop a data schema for annotating biological illustrations in a way that would make them useful for biodiversity researchers.""" ;
+    schema:datePublished "2015-04-30"^^xsd:date ;
+    ggv:cvPriority 3 .
+
+<https://github.com/gaurav/henderson> a schema:SoftwareSourceCode ;
+    schema:name "The Junius Henderson Field Notebook Project source code" ;
+    schema:description """I wrote a series of scripts for extracting biodiversity data annotated on WikiSource into the Darwin Core biodiversity data sharing format.""" ;
+    schema:codeRepository <https://github.com/gaurav/henderson> ;
+    schema:dateCreated "2012-01-19"^^xsd:date ;
+    schema:dateModified "2012-03-31"^^xsd:date ;
+    schema:about topic:perl, topic:wikisource, topic:mediawiki, topic:darwin-core ;
+    schema:featureList "Download annotated text as XML from WikiSource via WikiSources' APIs." ;
+    schema:featureList """Extract MediaWiki templates that correspond to biodiversity observations and record the information as Darwin Core.""" ;
+    schema:featureList """Calculate summary statistics on each notebook, including information on the editors who worked on the most number of files.""" ;
+    ggv:cvPriority 3 .
+
+<http://www.ocrterminal.com/> a schema:SoftwareSourceCode ;
+    schema:name "OCR Terminal" ;
+    schema:description """OCR Terminal was an online optical character recognition (OCR) service: it read text from uploaded images and provided the image files in an editable format such as Microsoft Word, Adobe PDF or plain text. Between mid-2008 and 2011, tens of thousands of user accounts have been created and over 100,000 documents had been processed on this website. Apart from the website itself, the service featured a simple API which can be used to submit documents for processing programmatically.
+I was lead developer of OCR Terminal right from project inception. I have written all of OCR Terminal's underlying code, first as a Perl/CGI application, and later as a Perl/Catalyst application. I am particularly proud of designing the public API, which is used by our own desktop client, several in-house tools, and several clients of ours who use it for both bulk processing and as a backend for their own software.
+I also manage OCR Terminal's main server administrator, responsible for maintaining all the servers and backend components. I was able to learn about server monitoring with tools such as Munin. Since early 2009, OCR Terminal has been hosted on the Amazon EC2 processing cloud, giving me experience with setting up, bundling and managing EC2 instances.</p>""" ;
+    schema:codeRepository <https://github.com/gaurav/ocrterminal> ;
+    schema:dateCreated "2008-02-01"^^xsd:date ;
+    schema:dateModified "2010-12-24"^^xsd:date ;
+    schema:about topic:perl, topic:amazon-web-services, topic:web-apis ;
+    schema:featureList """A web application allowing users to register an account, OCR a small number of documents for free, and then pay to OCR additional images.""" ;
+    schema:featureList """Included a job management system, allowing jobs uploaded to OCR Terminal to be processed by the ABBYY OCR Engine we used for OCR.""" ;
+    schema:featureList "Included a web API, allowing customers to batch submit multiple jobs by processing." ;
+    ggv:cvPriority 2 .
+
+<http://taxondna.sf.net/> a schema:SoftwareSourceCode ;
+    schema:name "Species Identifier" ;
+    schema:description """Species Identifier provides a set of tools for exploring intra- and interspecific genetic distances, matching sequences, and clustering sequences based on pairwise distances. It helps determine whether two sequences are likely conspecific based on pairwise distances, and can calculate pairwise distances for large datasets. It was designed to provide the analyses presented in Meier et al, 2006 (Best match, Best close match and All Species Barcodes).""" ;
+    schema:codeRepository <http://github.com/gaurav/taxondna> ;
+    schema:dateCreated "2006-08-20"^^xsd:date ;
+    schema:dateModified "2015-06-22"^^xsd:date ;
+    schema:license <http://www.wikidata.org/entity/Q27016752> ;
+    schema:about topic:java, topic:apache-ant ;
+    schema:featureList "Replicate the techniques used in Meier et al. 2006 on your own datasets." ;
+    ggv:cvPriority 2 .
+
+<http://gaurav.github.io/taxondna/> a schema:SoftwareSourceCode ;
+    schema:name "SequenceMatrix" ;
+    schema:description """Sequence Matrix facilitates the assembly of phylogenetic data matrices with multiple genes. Files for individual genes are dragged and dropped into a window and the sequences are concatenated. A table provides an overview over how much sequence information is available for the different genes and species. The user can request Sequence Matrix generate a wide variety of character and taxon sets (e.g. a taxon set with all species that have more than a specified number of genes or basepairs). The concatenated sequences can be exported in NEXUS or TNT format. Individual sequences can be excluded from being exported.""" ;
+    schema:codeRepository <http://github.com/gaurav/taxondna> ;
+    schema:dateCreated "2006-08-28"^^xsd:date ;
+    schema:dateModified "2015-06-22"^^xsd:date ;
+    schema:license <http://www.wikidata.org/entity/Q27016752> ;
+    schema:about topic:java, topic:apache-ant, topic:java-swing ;
+    schema:featureList "Concatenating sequences from multiple genes for multiple taxa." ;
+    schema:featureList "Records sequence start and end points so that they can be un-concatenated later if needed." ;
+    schema:featureList "Includes tools for identifying unusual sequences and suppress them on export." ;
+    ggv:cvPriority 2 .

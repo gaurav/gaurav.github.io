@@ -1,0 +1,265 @@
+@prefix schema: <https://schema.org/> .
+@prefix ggv: <https://www.ggvaidya.com/vocab#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://www.ggvaidya.com/#> .
+@prefix role: <https://www.ggvaidya.com/roles/#> .
+@prefix org: <https://www.ggvaidya.com/organizations/#> .
+@prefix place: <https://www.ggvaidya.com/places/#> .
+@prefix project: <https://www.ggvaidya.com/projects/#> .
+@prefix topic: <https://www.ggvaidya.com/topics/#> .
+@prefix pub: <https://www.ggvaidya.com/publications/#> .
+
+# Technologies and subjects. Works point here with schema:about, and each topic
+# gets a page listing everything tagged with it.
+
+topic:scala a schema:DefinedTerm ;
+    schema:name "Scala" ;
+    schema:alternateName "Scala programming language" ;
+    schema:description "A functional and object-oriented programming language built upon the Java Virtual Machine (JVM)." ;
+    schema:url <https://www.scala-lang.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Scala_(programming_language)> .
+
+topic:java a schema:DefinedTerm ;
+    schema:name "Java" ;
+    schema:alternateName "Java programming language" ;
+    schema:description "An object-oriented programming language." ;
+    schema:url <https://java.com/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Java_(programming_language)> .
+
+topic:python a schema:DefinedTerm ;
+    schema:name "Python" ;
+    schema:alternateName "Python programming language" ;
+    schema:description "A general-purpose object-oriented programming language." ;
+    schema:url <https://python.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Python_(programming_language)> .
+
+topic:perl a schema:DefinedTerm ;
+    schema:name "Perl" ;
+    schema:alternateName "Perl programming language" ;
+    schema:description "A multi-paradigm programming language." ;
+    schema:url <https://www.perl.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Perl> .
+
+topic:ruby a schema:DefinedTerm ;
+    schema:name "Ruby" ;
+    schema:alternateName "Ruby programming language" ;
+    schema:description "A dynamic, object-oriented programming language with an elegant syntax." ;
+    schema:url <https://www.ruby-lang.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Ruby_(programming_language)> .
+
+topic:java-virtual-machine a schema:DefinedTerm ;
+    schema:name "Java virtual machine" ;
+    schema:description """A virtual machine for running Java programs. Many other languages, such as Scala, compile programs into Java bytecode so that they can run on the Java virtual machine.""" ;
+    schema:url <https://en.wikipedia.org/wiki/Java_virtual_machine> ;
+    skos:related topic:java, topic:scala .
+
+topic:apache-maven a schema:DefinedTerm ;
+    schema:name "Apache Maven" ;
+    schema:description "A software packaging system for Java and Scala packages." ;
+    schema:url <https://maven.apache.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Apache_Maven> .
+
+topic:coursier a schema:DefinedTerm ;
+    schema:name "Coursier" ;
+    schema:description "A tool for running Java virtual machine programs directly from Apache Maven repositories." ;
+    schema:url <https://get-coursier.io/> ;
+    skos:related topic:apache-maven, topic:java-virtual-machine .
+
+topic:apache-ant a schema:DefinedTerm ;
+    schema:name "Apache Ant" ;
+    schema:description "A build tool for Java." ;
+    schema:url <https://ant.apache.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Apache_Ant> ;
+    skos:related topic:java .
+
+topic:java-swing a schema:DefinedTerm ;
+    schema:name "Java Swing" ;
+    schema:description "A graphical user interface (GUI) library for Java." ;
+    schema:url <https://en.wikipedia.org/wiki/Swing_(Java)> ;
+    skos:related topic:java .
+
+topic:javascript a schema:DefinedTerm ;
+    schema:name "JavaScript" ;
+    schema:alternateName "JavaScript programming language" ;
+    schema:description """A programming language often used to add interactivity to websites, but also capable of being used for any purpose through the Node.js runtime.""" ;
+    schema:url <https://en.wikipedia.org/wiki/JavaScript> ;
+    schema:sameAs <https://nodejs.org/> .
+
+topic:npm a schema:DefinedTerm ;
+    schema:name "NPM" ;
+    schema:description "A package manager for the JavaScript programming language." ;
+    schema:url <https://www.npmjs.com/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Npm_(software)> ;
+    skos:related topic:javascript .
+
+topic:cadsr a schema:DefinedTerm ;
+    schema:name "caDSR" ;
+    schema:alternateName "Cancer Data Standards Registry and Repository" ;
+    schema:description "A database of field definitions used in cancer data." ;
+    schema:url <https://datascience.cancer.gov/resources/metadata> ;
+    skos:related topic:umls .
+
+topic:umls a schema:DefinedTerm ;
+    schema:name "UMLS" ;
+    schema:alternateName "Unified Medical Language System" ;
+    schema:description "A database of mappings between multiple medical vocabularies." ;
+    schema:url <https://www.nlm.nih.gov/research/umls/index.html> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Unified_Medical_Language_System> ;
+    skos:related topic:cadsr .
+
+topic:rdf a schema:DefinedTerm ;
+    schema:name "RDF" ;
+    schema:alternateName "Resource Description Framework" ;
+    schema:description "A simple and flexible data model that forms the basis of technologies such as OWL." ;
+    schema:url <https://www.w3.org/RDF/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Resource_Description_Framework> ;
+    skos:related topic:web-ontology-language .
+
+topic:web-ontology-language a schema:DefinedTerm ;
+    schema:name "Web Ontology Language" ;
+    schema:description "An RDF-based language for authoring ontologies." ;
+    schema:url <https://www.w3.org/OWL/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Web_Ontology_Language> ;
+    skos:related topic:rdf, topic:ontologies .
+
+topic:ontologies a schema:DefinedTerm ;
+    schema:name "ontologies" ;
+    schema:description "An ontology is a formal representation of knowledge." ;
+    schema:url <https://en.wikipedia.org/wiki/Ontology_(information_science)> ;
+    skos:related topic:web-ontology-language .
+
+topic:shacl a schema:DefinedTerm ;
+    schema:name "SHACL" ;
+    schema:alternateName "Shapes Constraint Language" ;
+    schema:description "A W3 specification for describing and validating graph-based data." ;
+    schema:url <https://www.w3.org/TR/shacl/> ;
+    skos:related topic:rdf, topic:shex .
+
+topic:shex a schema:DefinedTerm ;
+    schema:name "ShEx" ;
+    schema:alternateName "Shape Expressions" ;
+    schema:description "A W3 specification for describing and validating graph-based data." ;
+    schema:url <https://shex.io/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/ShEx> ;
+    skos:related topic:rdf, topic:shacl .
+
+topic:xml a schema:DefinedTerm ;
+    schema:name "XML" ;
+    schema:alternateName "Extensible Markup Language" ;
+    schema:description """A simple, standard compliant data format for transfering data. Can be validated using the XML Schema language.""" ;
+    schema:url <https://www.w3.org/XML/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/XML> .
+
+topic:json a schema:DefinedTerm ;
+    schema:name "JSON" ;
+    schema:alternateName "JavaScript Object Notation" ;
+    schema:description """A simple, standard compliant data format for transfering data. Can be validated using the JSON Schema language.""" ;
+    schema:url <https://www.json.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/JSON> .
+
+topic:json-ld a schema:DefinedTerm ;
+    schema:name "JSON-LD" ;
+    schema:alternateName "JavaScript Object Notation for Linked Data" ;
+    schema:description "A specification for JSON documents that allows them to be read as RDF." ;
+    schema:url <https://www.w3.org/XML/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/JSON-LD> ;
+    skos:related topic:json, topic:rdf .
+
+topic:pfb a schema:DefinedTerm ;
+    schema:name "PFB" ;
+    schema:alternateName "Portable Format for Biomedical data" ;
+    schema:description "An Apache Avro-based format for publishing biomedical data." ;
+    schema:url <https://github.com/uc-cdis/pypfb> .
+
+topic:cedar-workbench a schema:DefinedTerm ;
+    schema:name "CEDAR Workbench" ;
+    schema:description "A software tool and associated formats for collecting and validating medical metadata." ;
+    schema:url <https://metadatacenter.org/> .
+
+topic:sssom a schema:DefinedTerm ;
+    schema:name "SSSOM" ;
+    schema:alternateName "A Simple Standard for Sharing Ontology Mappings" ;
+    schema:description "A simple TSV-based format for sharing mappings between concepts in different ontologies." ;
+    schema:url <https://github.com/OBOFoundry/SSSOM> .
+
+topic:slurm-workload-manager a schema:DefinedTerm ;
+    schema:name "Slurm Workload Manager" ;
+    schema:description "A tool for managing jobs on a computer cluster." ;
+    schema:url <https://slurm.schedmd.com/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Slurm_Workload_Manager> .
+
+topic:vue-js a schema:DefinedTerm ;
+    schema:name "Vue.js" ;
+    schema:description "A JavaScript software library for creating and maintaining single-page web applications." ;
+    schema:url <https://vuejs.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Vue.js> ;
+    skos:related topic:javascript, topic:npm .
+
+topic:bibtex a schema:DefinedTerm ;
+    schema:name "BibTeX" ;
+    schema:description "A popular format for storing bibliographies." ;
+    schema:url <http://tug.org/bibtex/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/BibTeX> .
+
+topic:software-testing a schema:DefinedTerm ;
+    schema:name "Software testing" ;
+    schema:description "Software tools and techniques used to test whether other software tools are functioning correctly." ;
+    schema:url <https://en.wikipedia.org/wiki/Software_testing> .
+
+topic:web-apis a schema:DefinedTerm ;
+    schema:name "web APIs" ;
+    schema:description """Any application programming interface (API) designed to be used over the World Wide Web, usually via the HTTP protocol.""" ;
+    schema:url <https://en.wikipedia.org/wiki/Web_API> .
+
+topic:postgresql a schema:DefinedTerm ;
+    schema:name "PostgreSQL" ;
+    schema:description "An open-source, highly-scalable and standards-compliant database management system." ;
+    schema:url <https://www.postgresql.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/PostgreSQL> .
+
+topic:openrefine a schema:DefinedTerm ;
+    schema:name "OpenRefine" ;
+    schema:description "An open-source web application for cleaning up messy spreadsheet-like data." ;
+    schema:url <https://openrefine.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/OpenRefine> .
+
+topic:amazon-web-services a schema:DefinedTerm ;
+    schema:name "Amazon Web Services" ;
+    schema:description "A widely-used cloud infrastructure provider." ;
+    schema:url <https://aws.amazon.com/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Amazon_Web_Services> .
+
+topic:wikisource a schema:DefinedTerm ;
+    schema:name "Wikisource" ;
+    schema:description "A part of Wikipedia, the free encyclopedia, that focuses on uploading and transcribing documents." ;
+    schema:url <http://wikisource.org> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Wikisource> ;
+    skos:related topic:wikipedia .
+
+topic:wikipedia a schema:DefinedTerm ;
+    schema:name "Wikipedia" ;
+    schema:description """The Free Encyclopedia, which was created by volunteers working under open-source licenses. The entire encyclopedia can be duplicated and shared as long as it is credited correctly. I have been a contributor since 2002.""" ;
+    schema:url <http://www.wikipedia.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/User:Gaurav> .
+
+topic:wikimedia-commons a schema:DefinedTerm ;
+    schema:name "Wikimedia Commons" ;
+    schema:description """The media repository behind Wikipedia, the free encyclopedia. It contains over 68 million media files licensed under open source licenses and meticulously categorized to promote their use in the over 300 language Wikipedias.""" ;
+    schema:url <http://commons.wikimedia.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/User:Gaurav> ;
+    skos:related topic:wikipedia .
+
+topic:mediawiki a schema:DefinedTerm ;
+    schema:name "MediaWiki" ;
+    schema:description """The software underlying Wikipedia, the free encyclopedia. Includes APIs for accessing content, page histories and author information.""" ;
+    schema:url <http://www.mediawiki.org> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Wikisource> ;
+    skos:related topic:wikipedia, topic:web-apis .
+
+topic:darwin-core a schema:DefinedTerm ;
+    schema:name "Darwin Core" ;
+    schema:description "A data format used for sharing and publishing biodiversity data." ;
+    schema:url <https://dwc.tdwg.org/> ;
+    schema:sameAs <https://en.wikipedia.org/wiki/Darwin_Core> ;
+    schema:sameAs <https://www.gbif.org/darwin-core> .
