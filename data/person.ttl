@@ -92,19 +92,33 @@
     ggv:linkGroup ggv:wikimedia ;
     ggv:linkOrder 3 .
 
+<https://bsky.app/profile/mrvaidya.bsky.social> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "@mrvaidya.bsky.social" ;
+    schema:publisher [ schema:name "Bluesky" ] ;
+    ggv:linkGroup ggv:social ;
+    ggv:linkOrder 1 .
+
+<https://www.flickr.com/photos/ggvaidya> a schema:ProfilePage ;
+    schema:mainEntity :me ;
+    schema:name "ggvaidya" ;
+    schema:publisher [ schema:name "Flickr" ] ;
+    ggv:linkGroup ggv:social ;
+    ggv:linkOrder 2 .
+
 <https://hachyderm.io/@gaurav> a schema:ProfilePage ;
     schema:mainEntity :me ;
     schema:name "@gaurav@hachyderm.io" ;
     schema:publisher [ schema:name "Hachyderm (Fediverse)" ] ;
     ggv:linkGroup ggv:social ;
-    ggv:linkOrder 1 .
+    ggv:linkOrder 3 .
 
 <https://www.linkedin.com/in/ggvaidya/> a schema:ProfilePage ;
     schema:mainEntity :me ;
     schema:name "Gaurav Vaidya" ;
     schema:publisher [ schema:name "LinkedIn" ] ;
     ggv:linkGroup ggv:social ;
-    ggv:linkOrder 2 .
+    ggv:linkOrder 4 .
 
 <https://www.facebook.com/gaurav.vaidya> a schema:ProfilePage ;
     schema:mainEntity :me ;
