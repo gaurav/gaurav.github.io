@@ -1,0 +1,96 @@
+---
+// The page shell: head metadata, links to machine-readable alternates,
+// navigation and footer.
+import { person } from '../lib/model';
+
+export interface Alternate {
+  type: string;
+  href: string;
+  title: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Other representations of this page: Turtle, JSON-LD, Markdown. */
+  alternates?: Alternate[];
+  /** JSON-LD to embed, describing what the page is about. */
+  jsonld?: object;
+}
+
+const me = person();
+const { title, description = me.summary, alternates = [], jsonld } = Astro.props;
+const fullTitle = title ? `${title} · ${me.name}` : me.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/cv/', label: 'CV' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/publications/', label: 'Publications' },
+  { href: '/places/', label: 'Places' },
+  { href: '/topics/', label: 'Topics' },
+];
+const current = (href: string) =>
+  href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/avatar-round-64.png" type="image/png" />
+    {alternates.map((alt) => <link rel="alternate" type={alt.type} href={alt.href} title={alt.title} />)}
+    <link rel="alternate" type="text/turtle" href="/data/all.ttl" title="Everything on this site, as Turtle" />
+    {jsonld && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonld).replace(/</g, '\\u003c')} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href="/">{me.name}</a>
+      <nav aria-label="Site">
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      {
+        alternates.length > 0 && (
+          <p>
+            This page as{' '}
+            {alternates.map((alt, index) => (
+              <>
+                {index > 0 && ', '}
+                <a href={alt.href}>{alt.title}</a>
+              </>
+            ))}
+            .
+          </p>
+        )
+      }
+      <p>
+        This site is built from a knowledge graph: <a href="/data/all.ttl">Turtle</a>,{' '}
+        <a href="/data/all.jsonld">JSON-LD</a>, <a href="/llms.txt">llms.txt</a>. Source code and data on{' '}
+        <a href="https://github.com/gaurav/gaurav.github.io">GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>

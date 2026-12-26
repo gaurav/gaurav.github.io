@@ -1,0 +1,67 @@
+---
+// One page per role, organization, place, project and topic.
+import Base from '../../layouts/Base.astro';
+import Line from '../../components/Line.astro';
+import { entityAlternates } from '../../lib/alternates';
+import { allEntities, KIND_LABELS } from '../../lib/model';
+import type { Entity } from '../../lib/model';
+import { entityJsonLd } from '../../lib/serialize';
+import { docFor } from '../../lib/text';
+
+export function getStaticPaths() {
+  return allEntities().map((entity) => ({ params: { kind: entity.kind, slug: entity.slug }, props: { entity } }));
+}
+
+interface Props {
+  entity: Entity;
+}
+const { entity } = Astro.props;
+const doc = docFor(entity);
+---
+
+<Base
+  title={doc.title}
+  description={doc.lead ?? doc.paragraphs[0]}
+  alternates={entityAlternates(entity)}
+  jsonld={await entityJsonLd(entity.iri)}
+>
+  <article class="entity">
+    <p class="breadcrumb"><a href={`/${entity.kind}/`}>{KIND_LABELS[entity.kind]}</a></p>
+    <h1>{doc.title}</h1>
+    {doc.lead && <p class="lead">{doc.lead}</p>}
+
+    {
+      doc.facts.length > 0 && (
+        <table class="facts">
+          <tbody>
+            {doc.facts.map((fact) => (
+              <tr>
+                <th scope="row">{fact.label}</th>
+                <td>
+                  <Line line={fact.value} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+
+    {doc.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+
+    {
+      doc.sections.map((section) => (
+        <section>
+          <h2>{section.heading}</h2>
+          <ul>
+            {section.lines.map((line) => (
+              <li>
+                <Line line={line} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </article>
+</Base>

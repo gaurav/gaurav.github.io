@@ -1,0 +1,85 @@
+---
+// The index of each kind of thing. An entity's IRI is a fragment on this page
+// (https://www.ggvaidya.com/projects/#translator), so every entry carries its
+// slug as an id.
+import Base from '../../layouts/Base.astro';
+import Line from '../../components/Line.astro';
+import { KINDS, KIND_LABELS, entitiesOf, sortedProjects, sortedRoles } from '../../lib/model';
+import type { Kind, Place } from '../../lib/model';
+import { indexLine } from '../../lib/text';
+
+export function getStaticPaths() {
+  return KINDS.map((kind) => ({ params: { kind } }));
+}
+
+const kind = Astro.params.kind as Kind;
+const entities = entitiesOf(kind);
+
+const INTROS: Record<Kind, string> = {
+  roles: 'Every job, degree and other position I have held, newest first. The CV shows the same roles with their projects and publications.',
+  organizations: 'The organizations I have worked for, studied at or been a member of.',
+  places: 'Where I have lived and worked, and what I did there, most recent first.',
+  projects: 'The projects I have worked on, newest first, with what each one produced.',
+  topics: 'The technologies and subjects I have worked with. Each links to the projects and software that used it.',
+};
+
+const rolesAt = (place: Place) => sortedRoles().filter((role) => role.place === place);
+---
+
+<Base title={KIND_LABELS[kind]} description={INTROS[kind]}>
+  <h1>{KIND_LABELS[kind]}</h1>
+  <p class="lead">{INTROS[kind]}</p>
+
+  {
+    kind === 'places' &&
+      (entities as Place[]).map((place) => (
+        <section id={place.slug}>
+          <h2>
+            <a href={place.path}>{place.name}</a>
+          </h2>
+          <ul>
+            {rolesAt(place).map((role) => (
+              <li>
+                <Line line={indexLine(role)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+  }
+
+  {
+    kind === 'projects' && (
+      <ul class="index spaced">
+        {sortedProjects().map((project) => (
+          <li id={project.slug}>
+            <Line line={indexLine(project)} />
+            {!project.summary && `: ${project.description.split(/\n\s*\n/)[0]}`}
+            {project.topics.length > 0 && (
+              <p class="topics">
+                {project.topics.map((topic, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <a href={topic.path}>{topic.name}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    kind !== 'places' && kind !== 'projects' && (
+      <ul class="index">
+        {entities.map((entity) => (
+          <li id={entity.slug}>
+            <Line line={indexLine(entity)} />
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Base>

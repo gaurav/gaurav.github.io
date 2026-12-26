@@ -1,0 +1,49 @@
+---
+// Everything I have published or presented. Talks without a DOI have IRIs that
+// are fragments on this page (https://www.ggvaidya.com/publications/#slug).
+import Base from '../layouts/Base.astro';
+import Line from '../components/Line.astro';
+import { SITE } from '../lib/graph';
+import { sortWorks, workSources, works } from '../lib/model';
+import type { Work } from '../lib/model';
+import { cite } from '../lib/text';
+
+const all = [...works().values()];
+const sections = [
+  { heading: 'Publications', items: sortWorks(all.filter((work) => work.type === 'publication')) },
+  { heading: 'Talks and posters', items: sortWorks(all.filter((work) => work.type === 'talk')) },
+];
+const prefix = `${SITE}publications/#`;
+const anchor = (work: Work) => (work.iri.startsWith(prefix) ? work.iri.slice(prefix.length) : undefined);
+---
+
+<Base title="Publications" description="Gaurav Vaidya's publications, talks and posters.">
+  <h1>Publications</h1>
+  {
+    sections.map((section) => (
+      <section>
+        <h2>{section.heading}</h2>
+        <ol class="citations" reversed>
+          {section.items.map((work) => (
+            <li id={anchor(work)}>
+              <Line line={cite(work)} />
+              {workSources(work).length > 0 && (
+                <span class="sources">
+                  {' '}
+                  Part of{' '}
+                  {workSources(work).map((source, index) => (
+                    <>
+                      {index > 0 && ', '}
+                      <a href={source.path}>{source.name}</a>
+                    </>
+                  ))}
+                  .
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

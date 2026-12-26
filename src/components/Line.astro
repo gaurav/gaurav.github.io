@@ -1,0 +1,17 @@
+---
+// Renders a line of spans (see src/lib/text.ts) as inline HTML.
+import type { Line } from '../lib/text';
+
+interface Props {
+  line: Line;
+}
+const { line } = Astro.props;
+---
+
+{
+  line.map((span) => {
+    const emphasised = span.em ? <em>{span.text}</em> : span.text;
+    const strong = span.strong ? <strong>{emphasised}</strong> : emphasised;
+    return span.href ? <a href={span.href}>{strong}</a> : strong;
+  })
+}

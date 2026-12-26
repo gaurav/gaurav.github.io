@@ -1,0 +1,48 @@
+---
+// The front page: who I am and where to find me.
+import Base from '../layouts/Base.astro';
+import { accountGroups, person } from '../lib/model';
+import { entityJsonLd } from '../lib/serialize';
+
+const me = person();
+const groups = accountGroups();
+---
+
+<Base jsonld={await entityJsonLd(me.iri)}>
+  <section id="me" class="intro">
+    <img class="avatar" src="/avatar-round-320.png" alt="" width="160" height="160" />
+    <h1>{me.name}</h1>
+    <p class="lead">{me.summary}</p>
+    <ul class="views">
+      <li><a href="/cv/">Curriculum vitae</a>: a short version that prints on a few pages, with more detail on request.</li>
+      <li><a href="/projects/">Projects</a> I have worked on, and what each produced.</li>
+      <li><a href="/publications/">Publications</a>, talks and posters.</li>
+      <li><a href="/places/">Places</a> I have lived and worked in.</li>
+    </ul>
+  </section>
+
+  <section class="accounts">
+    <h2>Find me elsewhere</h2>
+    {
+      groups.map((group) => (
+        <section class="account-group">
+          <h3>{group.name}</h3>
+          {group.description && <p>{group.description}</p>}
+          <ul>
+            {group.accounts.map((account) => (
+              <li>
+                <a rel="me" href={account.url}>
+                  {account.label}
+                </a>{' '}
+                on {account.site}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    <p class="email">
+      Or e-mail me at <code>gaurav</code> (at) <code>ggvaidya</code>.<code>com</code>.
+    </p>
+  </section>
+</Base>
