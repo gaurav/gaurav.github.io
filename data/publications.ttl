@@ -20,6 +20,89 @@
 
 # --- Publications ---
 
+# The publisher's record runs two authors together as one ("Satrajit S ,
+# Goutte-Gattat, Damien Ghosh"); they are separated here. Everyone listed after
+# "LinkML Community Contributors" is a member of that group.
+<https://doi.org/10.1093/gigascience/giaf152> a schema:ScholarlyArticle ;
+    schema:name "LinkML: an open data modeling framework" ;
+    schema:author (
+        <https://orcid.org/0000-0002-8719-7760>
+        <https://orcid.org/0000-0002-5928-3071>
+        <https://orcid.org/0000-0001-6315-3707>
+        <https://orcid.org/0000-0002-6150-307X>
+        [ a schema:Person ; schema:name "Mark A Miller" ; schema:givenName "Mark A" ; schema:familyName "Miller" ]
+        <https://orcid.org/0000-0001-6142-1106>
+        <https://orcid.org/0000-0003-3311-7320>
+        <https://orcid.org/0000-0002-9491-7674>
+        <https://orcid.org/0000-0001-5705-7831>
+        [ a schema:Person ; schema:name "Silvano Cirujano Cuesta" ; schema:givenName "Silvano" ; schema:familyName "Cirujano Cuesta" ]
+        <https://orcid.org/0000-0001-9042-5982>
+        <https://orcid.org/0009-0008-4913-7127>
+        <https://orcid.org/0000-0002-8844-9165>
+        <https://orcid.org/0000-0001-9625-1899>
+        <https://orcid.org/0000-0003-3303-658X>
+        <https://orcid.org/0000-0003-3245-2880>
+        <https://orcid.org/0009-0004-8124-8864>
+        <https://orcid.org/0000-0002-2411-565X>
+        <https://orcid.org/0000-0003-1982-9065>
+        <https://orcid.org/0000-0002-3265-1591>
+        <https://orcid.org/0000-0002-9767-3636>
+        <https://orcid.org/0009-0008-4562-7399>
+        <https://orcid.org/0000-0002-5898-1820>
+        <https://orcid.org/0000-0001-9238-0642>
+        <https://orcid.org/0000-0002-7356-1779>
+        <https://orcid.org/0000-0001-5139-5557>
+        <https://orcid.org/0000-0003-0545-5066>
+        <https://orcid.org/0000-0002-3583-7340>
+        :me
+        <https://orcid.org/0000-0003-1666-5421>
+        [ a schema:Organization ; schema:name "LinkML Community Contributors" ]
+        [ a schema:Person ; schema:name "Richard M Bruskiewich" ; schema:givenName "Richard M" ; schema:familyName "Bruskiewich" ]
+        [ a schema:Person ; schema:name "Seth Carbon" ; schema:givenName "Seth" ; schema:familyName "Carbon" ]
+        [ a schema:Person ; schema:name "Eric Cavanna" ; schema:givenName "Eric" ; schema:familyName "Cavanna" ]
+        [ a schema:Person ; schema:name "John-Marc Chandonia" ; schema:givenName "John-Marc" ; schema:familyName "Chandonia" ]
+        [ a schema:Person ; schema:name "Shreyas Cholia" ; schema:givenName "Shreyas" ; schema:familyName "Cholia" ]
+        [ a schema:Person ; schema:name "Ben Dichter" ; schema:givenName "Ben" ; schema:familyName "Dichter" ]
+        [ a schema:Person ; schema:name "Emiley A Eloe-Fadrosh" ; schema:givenName "Emiley A" ; schema:familyName "Eloe-Fadrosh" ]
+        [ a schema:Person ; schema:name "Vincent Emonet" ; schema:givenName "Vincent" ; schema:familyName "Emonet" ]
+        [ a schema:Person ; schema:name "Shahim Essaid" ; schema:givenName "Shahim" ; schema:familyName "Essaid" ]
+        [ a schema:Person ; schema:name "James A Fellows Yates" ; schema:givenName "James A" ; schema:familyName "Fellows Yates" ]
+        [ a schema:Person ; schema:name "Joseph Flack" ; schema:givenName "Joseph" ; schema:familyName "Flack" ]
+        [ a schema:Person ; schema:name "Satrajit S Ghosh" ; schema:givenName "Satrajit S" ; schema:familyName "Ghosh" ]
+        [ a schema:Person ; schema:name "Damien Goutte-Gattat" ; schema:givenName "Damien" ; schema:familyName "Goutte-Gattat" ]
+        [ a schema:Person ; schema:name "Dorota Jarecka" ; schema:givenName "Dorota" ; schema:familyName "Jarecka" ]
+        [ a schema:Person ; schema:name "Dazhi Jiao" ; schema:givenName "Dazhi" ; schema:familyName "Jiao" ]
+        [ a schema:Person ; schema:name "Marcin P Joachimiak" ; schema:givenName "Marcin P" ; schema:familyName "Joachimiak" ]
+        [ a schema:Person ; schema:name "Vlad Korolev" ; schema:givenName "Vlad" ; schema:familyName "Korolev" ]
+        [ a schema:Person ; schema:name "Volodymyr Lapkin" ; schema:givenName "Volodymyr" ; schema:familyName "Lapkin" ]
+        [ a schema:Person ; schema:name "Noel McLoughlin" ; schema:givenName "Noel" ; schema:familyName "McLoughlin" ]
+        [ a schema:Person ; schema:name "Sierra D Miller" ; schema:givenName "Sierra D" ; schema:familyName "Miller" ]
+        [ a schema:Person ; schema:name "Michael Milton" ; schema:givenName "Michael" ; schema:familyName "Milton" ]
+        [ a schema:Person ; schema:name "Josh Moore" ; schema:givenName "Josh" ; schema:familyName "Moore" ]
+        [ a schema:Person ; schema:name "Moni Munoz-Torres" ; schema:givenName "Moni" ; schema:familyName "Munoz-Torres" ]
+        [ a schema:Person ; schema:name "B Nolan Nichols" ; schema:givenName "B Nolan" ; schema:familyName "Nichols" ]
+        [ a schema:Person ; schema:name "Justin T Reese" ; schema:givenName "Justin T" ; schema:familyName "Reese" ]
+        [ a schema:Person ; schema:name "Victoria Savage" ; schema:givenName "Victoria" ; schema:familyName "Savage" ]
+        [ a schema:Person ; schema:name "Philip Stroemert" ; schema:givenName "Philip" ; schema:familyName "Stroemert" ]
+        [ a schema:Person ; schema:name "Jeremy Teoh" ; schema:givenName "Jeremy" ; schema:familyName "Teoh" ]
+        [ a schema:Person ; schema:name "Anne Thessen" ; schema:givenName "Anne" ; schema:familyName "Thessen" ]
+        [ a schema:Person ; schema:name "Isaac To" ; schema:givenName "Isaac" ; schema:familyName "To" ]
+        [ a schema:Person ; schema:name "Puja Trivedi" ; schema:givenName "Puja" ; schema:familyName "Trivedi" ]
+        [ a schema:Person ; schema:name "Vincent Vialard" ; schema:givenName "Vincent" ; schema:familyName "Vialard" ]
+        [ a schema:Person ; schema:name "Trish Whetzel" ; schema:givenName "Trish" ; schema:familyName "Whetzel" ]
+        <https://orcid.org/0000-0001-9902-1984>
+        <https://orcid.org/0000-0001-5437-2545>
+        <https://orcid.org/0000-0002-1048-5019>
+        <https://orcid.org/0000-0001-9114-8737>
+        <https://orcid.org/0000-0002-6601-2165>
+    ) ;
+    schema:datePublished "2025-12-12"^^xsd:date ;
+    schema:isPartOf [ schema:name "GigaScience" ] ;
+    schema:volumeNumber "15" ;
+    schema:identifier "10.1093/gigascience/giaf152" ;
+    schema:about topic:linkml ;
+    ggv:cvPriority 2 .
+
 <https://doi.org/10.1111/cts.70284> a schema:ScholarlyArticle ;
     schema:name "Announcing the Biomedical Data Translator: Initial Public Release" ;
     schema:author (
@@ -756,3 +839,143 @@ pub:hennig-2009-sequencematrix a schema:PresentationDigitalDocument ;
     schema:name "Guanyang Zhang" ;
     schema:givenName "Guanyang" ;
     schema:familyName "Zhang" .
+
+<https://orcid.org/0000-0002-5928-3071> a schema:Person ;
+    schema:name "Harold Solbrig" ;
+    schema:givenName "Harold" ;
+    schema:familyName "Solbrig" .
+
+<https://orcid.org/0000-0001-6315-3707> a schema:Person ;
+    schema:name "Nomi L Harris" ;
+    schema:givenName "Nomi L" ;
+    schema:familyName "Harris" .
+
+<https://orcid.org/0000-0002-6150-307X> a schema:Person ;
+    schema:name "Patrick Kalita" ;
+    schema:givenName "Patrick" ;
+    schema:familyName "Kalita" .
+
+<https://orcid.org/0000-0001-6142-1106> a schema:Person ;
+    schema:name "Sujay Patil" ;
+    schema:givenName "Sujay" ;
+    schema:familyName "Patil" .
+
+<https://orcid.org/0000-0003-3311-7320> a schema:Person ;
+    schema:name "Kevin Schaper" ;
+    schema:givenName "Kevin" ;
+    schema:familyName "Schaper" .
+
+<https://orcid.org/0000-0001-5705-7831> a schema:Person ;
+    schema:name "J Harry Caufield" ;
+    schema:givenName "J Harry" ;
+    schema:familyName "Caufield" .
+
+<https://orcid.org/0000-0001-9042-5982> a schema:Person ;
+    schema:name "Corey Cox" ;
+    schema:givenName "Corey" ;
+    schema:familyName "Cox" .
+
+<https://orcid.org/0009-0008-4913-7127> a schema:Person ;
+    schema:name "Frank Dekervel" ;
+    schema:givenName "Frank" ;
+    schema:familyName "Dekervel" .
+
+<https://orcid.org/0000-0002-8844-9165> a schema:Person ;
+    schema:name "Damion M Dooley" ;
+    schema:givenName "Damion M" ;
+    schema:familyName "Dooley" .
+
+<https://orcid.org/0000-0001-9625-1899> a schema:Person ;
+    schema:name "William D Duncan" ;
+    schema:givenName "William D" ;
+    schema:familyName "Duncan" .
+
+<https://orcid.org/0000-0003-3303-658X> a schema:Person ;
+    schema:name "Tim Fliss" ;
+    schema:givenName "Tim" ;
+    schema:familyName "Fliss" .
+
+<https://orcid.org/0000-0003-3245-2880> a schema:Person ;
+    schema:name "Sarah Gehrke" ;
+    schema:givenName "Sarah" ;
+    schema:familyName "Gehrke" .
+
+<https://orcid.org/0009-0004-8124-8864> a schema:Person ;
+    schema:name "Adam S L Graefe" ;
+    schema:givenName "Adam S L" ;
+    schema:familyName "Graefe" .
+
+<https://orcid.org/0000-0002-2411-565X> a schema:Person ;
+    schema:name "Harshad Hegde" ;
+    schema:givenName "Harshad" ;
+    schema:familyName "Hegde" .
+
+<https://orcid.org/0000-0003-1982-9065> a schema:Person ;
+    schema:name "A J Ireland" ;
+    schema:givenName "A J" ;
+    schema:familyName "Ireland" .
+
+<https://orcid.org/0000-0002-3265-1591> a schema:Person ;
+    schema:name "Julius O B Jacobsen" ;
+    schema:givenName "Julius O B" ;
+    schema:familyName "Jacobsen" .
+
+<https://orcid.org/0000-0002-9767-3636> a schema:Person ;
+    schema:name "Madan Krishnamurthy" ;
+    schema:givenName "Madan" ;
+    schema:familyName "Krishnamurthy" .
+
+<https://orcid.org/0009-0008-4562-7399> a schema:Person ;
+    schema:name "Carlo Kroll" ;
+    schema:givenName "Carlo" ;
+    schema:familyName "Kroll" .
+
+<https://orcid.org/0000-0002-5898-1820> a schema:Person ;
+    schema:name "David Linke" ;
+    schema:givenName "David" ;
+    schema:familyName "Linke" .
+
+<https://orcid.org/0000-0001-9238-0642> a schema:Person ;
+    schema:name "Ryan Ly" ;
+    schema:givenName "Ryan" ;
+    schema:familyName "Ly" .
+
+<https://orcid.org/0000-0002-7356-1779> a schema:Person ;
+    schema:name "Nicolas Matentzoglu" ;
+    schema:givenName "Nicolas" ;
+    schema:familyName "Matentzoglu" .
+
+<https://orcid.org/0000-0001-5139-5557> a schema:Person ;
+    schema:name "James A Overton" ;
+    schema:givenName "James A" ;
+    schema:familyName "Overton" .
+
+<https://orcid.org/0000-0003-0545-5066> a schema:Person ;
+    schema:name "Jonny L Saunders" ;
+    schema:givenName "Jonny L" ;
+    schema:familyName "Saunders" .
+
+<https://orcid.org/0000-0002-3583-7340> a schema:Person ;
+    schema:name "Deepak R Unni" ;
+    schema:givenName "Deepak R" ;
+    schema:familyName "Unni" .
+
+<https://orcid.org/0000-0003-1666-5421> a schema:Person ;
+    schema:name "Wouter-Michiel A M Vierdag" ;
+    schema:givenName "Wouter-Michiel A M" ;
+    schema:familyName "Vierdag" .
+
+<https://orcid.org/0000-0001-9902-1984> a schema:Person ;
+    schema:name "Oliver Ruebel" ;
+    schema:givenName "Oliver" ;
+    schema:familyName "Ruebel" .
+
+<https://orcid.org/0000-0001-5437-2545> a schema:Person ;
+    schema:name "Christopher G Chute" ;
+    schema:givenName "Christopher G" ;
+    schema:familyName "Chute" .
+
+<https://orcid.org/0000-0001-9114-8737> a schema:Person ;
+    schema:name "Melissa A Haendel" ;
+    schema:givenName "Melissa A" ;
+    schema:familyName "Haendel" .

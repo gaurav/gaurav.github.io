@@ -22,7 +22,6 @@ shape:Role a sh:NodeShape ;
     sh:property [ sh:path schema:endDate ; sh:maxCount 1 ] ;
     sh:property [ sh:path schema:location ; sh:maxCount 1 ; sh:class schema:Place ] ;
     sh:property [ sh:path ggv:output ; sh:node shape:Named ] ;
-    sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] ;
     sh:xone (
         [ sh:property [ sh:path schema:worksFor ; sh:minCount 1 ; sh:maxCount 1 ] ]
         [ sh:property [ sh:path schema:alumniOf ; sh:minCount 1 ; sh:maxCount 1 ] ]
@@ -31,8 +30,13 @@ shape:Role a sh:NodeShape ;
     sh:property [ sh:path [ sh:alternativePath ( schema:worksFor schema:alumniOf schema:memberOf ) ] ;
         sh:node shape:Named ;
         sh:message "A role must point at an organization described in data/organizations.ttl." ] ;
-    # The person in data/person.ttl must point at the role with the same
-    # property, or the role will not appear in the CV.
+    sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] .
+
+# A shape of its own so that the failure has a message: sh:or reports only the
+# name of the constraint.
+shape:AttachedRole a sh:NodeShape ;
+    sh:targetClass schema:EmployeeRole , schema:OrganizationRole ;
+    sh:message "The person in data/person.ttl must point at this role with schema:worksFor, schema:alumniOf or schema:memberOf, or it will not appear in the CV." ;
     sh:or (
         [ sh:path [ sh:inversePath schema:worksFor ] ; sh:minCount 1 ]
         [ sh:path [ sh:inversePath schema:alumniOf ] ; sh:minCount 1 ]
@@ -54,6 +58,8 @@ shape:Project a sh:NodeShape ;
         sh:message "A project needs at least one ggv:role, pointing at a role in data/roles.ttl." ] ;
     sh:property [ sh:path ggv:output ; sh:node shape:Named ;
         sh:message "Every ggv:output must be described (at least a schema:name) in data/works.ttl or data/publications.ttl." ] ;
+    sh:property [ sh:path schema:knowsAbout ; sh:class schema:DefinedTerm ;
+        sh:message "schema:knowsAbout must point at a topic described in data/topics.ttl." ] ;
     sh:property [ sh:path ggv:cvPriority ; sh:maxCount 1 ; sh:in ( 1 2 3 ) ] .
 
 shape:Organization a sh:NodeShape ;

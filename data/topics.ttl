@@ -263,3 +263,47 @@ topic:darwin-core a schema:DefinedTerm ;
     schema:url <https://dwc.tdwg.org/> ;
     schema:sameAs <https://en.wikipedia.org/wiki/Darwin_Core> ;
     schema:sameAs <https://www.gbif.org/darwin-core> .
+
+# --- Added for work since 2021 ---
+
+topic:snakemake a schema:DefinedTerm ;
+    schema:name "Snakemake" ;
+    schema:description "A workflow management system for building reproducible data pipelines out of rules written in a Python-based language." ;
+    schema:url <https://snakemake.github.io/> ;
+    skos:related topic:python .
+
+topic:kubernetes a schema:DefinedTerm ;
+    schema:name "Kubernetes" ;
+    schema:description "A system for deploying, scaling and managing containerized applications on a cluster." ;
+    schema:url <https://kubernetes.io/> .
+
+topic:trapi a schema:DefinedTerm ;
+    schema:name "TRAPI" ;
+    schema:alternateName "Translator Reasoner API" ;
+    schema:description "The standard API through which components of the NCATS Biomedical Data Translator exchange queries and results as knowledge graphs." ;
+    schema:url <https://github.com/NCATSTranslator/ReasonerAPI> ;
+    skos:related topic:web-apis .
+
+topic:linkml a schema:DefinedTerm ;
+    schema:name "LinkML" ;
+    schema:alternateName "Linked Data Modeling Language" ;
+    schema:description "An open framework for writing data models in YAML and generating JSON Schema, SHACL, ShEx, OWL and other artefacts from them." ;
+    schema:url <https://linkml.io/> ;
+    skos:related topic:rdf, topic:shacl, topic:shex .
+
+topic:fhir a schema:DefinedTerm ;
+    schema:name "FHIR" ;
+    schema:alternateName "Fast Healthcare Interoperability Resources" ;
+    schema:description "An HL7 standard for exchanging electronic health records, which also has an RDF representation." ;
+    schema:url <https://hl7.org/fhir/> ;
+    skos:related topic:rdf .
+
+topic:souffle a schema:DefinedTerm ;
+    schema:name "Soufflé" ;
+    schema:description "A Datalog-based logic programming language, used for fast rule-based inference over large sets of facts." ;
+    schema:url <https://souffle-lang.github.io/> .
+
+topic:make a schema:DefinedTerm ;
+    schema:name "Make" ;
+    schema:description "A build tool that runs the commands needed to bring files up to date with the files they depend on." ;
+    schema:url <https://www.gnu.org/software/make/> .

@@ -11,7 +11,8 @@
 
 # A project is linked to the role or roles it was carried out under with
 # ggv:role, and to what it produced with ggv:output. A project with no
-# schema:endDate is still running.
+# schema:endDate is still running. A project's topics are those of its outputs,
+# plus any it names itself with schema:knowsAbout.
 
 project:translator a schema:Project ;
     schema:name "NCATS Biomedical Data Translator" ;
@@ -23,6 +24,7 @@ In order to create a single set of normalized concept identifiers, RENCI previou
 
 Since 2022, I have been in charge of both of these components, as well as a developer on one of the knowledge sources (Causal Activity Models Knowledge Provider, or CAM-KP) that provides information on biomedical pathways to the Translator search engines. I work on triaging issues reported by scientists working on Translator and fixing bugs to ensure that these components are as accurate as possible, developing new features such as improved search queries and adding descriptions from ontologies, and improving how these components are built and deployed on both our in-house Kubernetes cluster as well as the production cluster hosted on the NCATS servers.""" ;
     schema:startDate "2022"^^xsd:gYear ;
+    schema:knowsAbout topic:kubernetes ;
     ggv:role role:renci-semantic-web-technologist ;
     ggv:output
         <https://doi.org/10.1111/cts.70284> ,
@@ -48,6 +50,7 @@ project:fhircat a schema:Project ;
     schema:alternateName "FHIR Catalog" ;
     schema:description """The FHIR Catalog (FHIRCat) project aims to simplify the use of the RDF representation of the Fast Health Interoperability Resources (FHIR) specification so that FHIR data can be aggregated and analyzed using triple stores. This involves discussions with FHIR developers to come up with the best ways of representing FHIR in RDF, testing these approaches on actual patient data, and building software tools for filling in any gaps in these approaches.""" ;
     schema:startDate "2021"^^xsd:gYear ;
+    schema:knowsAbout topic:fhir, topic:rdf ;
     ggv:role role:renci-semantic-web-technologist ;
     ggv:cvPriority 2 .
 

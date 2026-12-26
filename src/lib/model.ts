@@ -42,6 +42,12 @@ function entity(iri: string, name: string): Entity {
   return { iri, ...where, path: `/${where.kind}/${where.slug}/`, name };
 }
 
+/** Instances of the classes that are entities of this site. The graph also
+ * holds things of the same classes that are only mentioned in passing, as
+ * blank nodes or external IRIs (a group listed among a paper's authors is a
+ * schema:Organization); those get no page. */
+const localInstancesOf = (...classes: string[]) => instancesOf(...classes).filter((node) => local(node.value));
+
 const priority = (node: Term | string) => Number(literal(node, 'ggv:cvPriority') ?? 2);
 
 function memo<T>(build: () => T): () => T {
@@ -95,7 +101,7 @@ function byRecency<T extends { start?: string; end?: string }>(a: T, b: T): numb
 export interface Place extends Entity {}
 
 export const places = memo(() =>
-  byIri(instancesOf('schema:Place').map((node) => entity(node.value, literal(node, 'schema:name')!) as Place)),
+  byIri(localInstancesOf('schema:Place').map((node) => entity(node.value, literal(node, 'schema:name')!) as Place)),
 );
 
 export interface Organization extends Entity {
@@ -108,7 +114,7 @@ export interface Organization extends Entity {
 }
 
 export const organizations = memo(() => {
-  const nodes = instancesOf('schema:Organization', 'schema:CollegeOrUniversity', 'schema:Corporation');
+  const nodes = localInstancesOf('schema:Organization', 'schema:CollegeOrUniversity', 'schema:Corporation');
   const all = byIri(
     nodes.map(
       (node): Organization => ({
@@ -142,7 +148,7 @@ export interface Topic extends Entity {
 
 export const topics = memo(() => {
   const all = byIri(
-    instancesOf('schema:DefinedTerm').map(
+    localInstancesOf('schema:DefinedTerm').map(
       (node): Topic => ({
         ...entity(node.value, literal(node, 'schema:name')!),
         alternateName: literal(node, 'schema:alternateName'),
@@ -341,9 +347,13 @@ const rolesAndProjects = memo(() => {
   );
 
   const projects = byIri(
-    instancesOf('schema:Project').map((node): Project => {
+    localInstancesOf('schema:Project').map((node): Project => {
       const outputs = sortWorks(outputsOf(node.value));
-      const about = new Map(outputs.flatMap((work) => work.topics).map((topic) => [topic.iri, topic]));
+      // A project's topics are those of its outputs, plus any it names itself
+      // (for a project whose outputs aren't in the graph, or a technology that
+      // belongs to the project as a whole, not to one piece of software).
+      const own = objects(node, 'schema:knowsAbout').flatMap((o) => topics().get(o.value) ?? []);
+      const about = new Map([...own, ...outputs.flatMap((work) => work.topics)].map((topic) => [topic.iri, topic]));
       return {
         ...entity(node.value, literal(node, 'schema:name')!),
         alternateName: literal(node, 'schema:alternateName'),

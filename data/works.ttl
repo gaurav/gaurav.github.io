@@ -20,14 +20,14 @@
     schema:name "Babel" ;
     schema:description "A Snakemake-based Python data pipeline for generating the biomedical concept clique information used by Node Normalization and Name Resolution." ;
     schema:codeRepository <https://github.com/TranslatorSRI/Babel> ;
-    schema:about topic:python ;
+    schema:about topic:python, topic:snakemake ;
     ggv:cvPriority 1 .
 
 <https://github.com/TranslatorSRI/NodeNormalization> a schema:SoftwareSourceCode ;
     schema:name "Node Normalization" ;
     schema:description "A Python web app for normalizing biomedical concept identifiers and Translator API (TRAPI) messages." ;
     schema:codeRepository <https://github.com/TranslatorSRI/NodeNormalization> ;
-    schema:about topic:python, topic:web-apis ;
+    schema:about topic:python, topic:web-apis, topic:trapi ;
     ggv:cvPriority 1 .
 
 <https://github.com/TranslatorSRI/NameResolution> a schema:SoftwareSourceCode ;
@@ -48,7 +48,7 @@
     schema:name "CAM-Pipeline" ;
     schema:description "A data pipeline using Make, Scala and Souffle to convert biomedical pathway information from a variety of data sources into the TRAPI format for use by Translator applications." ;
     schema:codeRepository <https://github.com/ExposuresProvider/cam-pipeline> ;
-    schema:about topic:scala ;
+    schema:about topic:scala, topic:make, topic:souffle, topic:trapi ;
     ggv:cvPriority 2 .
 
 <https://github.com/ExposuresProvider/cam-kp-api> a schema:SoftwareSourceCode ;
@@ -57,7 +57,7 @@
     schema:codeRepository <https://github.com/ExposuresProvider/cam-kp-api> ;
     schema:dateCreated "2022"^^xsd:gYear ;
     schema:dateModified "2023"^^xsd:gYear ;
-    schema:about topic:scala, topic:web-apis ;
+    schema:about topic:scala, topic:web-apis, topic:trapi ;
     ggv:cvPriority 2 .
 
 # --- NIH HEAL Data Stewards ---
